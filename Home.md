@@ -1,1 +1,23 @@
-Welcome to the bg-be-gone wiki!
+<p align="center">
+  <img src="images/home-logo.png" alt="bg-be-gone logo" width="96">
+</p>
+
+**Welcome!** bg-be-gone cuts backgrounds out of your images, or splits them into objects, entirely on your own machine.** This wiki has everything the [README](https://github.com/cristeigabriela/bg-be-gone#readme) leaves out, one topic per page.
+
+---
+
+## Getting started
+
+| Page | What's in it |
+| --- | --- |
+| [Install on Windows](Install-on-Windows) | Setup in 30 seconds, the other downloads, building from source, and uninstalling. |
+| [Install on Linux](Install-on-Linux) | Which AppImage to grab, building from source on your distro, and uninstalling. |
+| [Using bg-be-gone](Using-bg-be-gone) | The three pages: Single, Batch and Segment, and saving what you made. |
+| [Hotkeys](Hotkeys) | Every shortcut, shown where you'd use it. |
+
+## When you need it
+
+| Page | What's in it |
+| --- | --- |
+| [GPU support](GPU-support) | What runs on your GPU, PyTorch or ONNX Runtime, and why AMD cards are never impersonated. |
+| [Where things live](Where-things-live) | Models, settings and the log, and what to do when something goes wrong. |
