@@ -2,7 +2,7 @@ bg-be-gone has three pages, one per job. **Single** cuts the background out of o
 
 They all start the same way: open an image, let the model think, save what you like.
 
-**On this page**
+### On this page
 
 1. [Opening an image](#opening-an-image): the four ways in.
 2. [Single: one image](#single-one-image)
@@ -16,14 +16,16 @@ Every shortcut, with a picture of the moment it helps, is on [Hotkeys](Hotkeys).
 
 ## Opening an image
 
-Any of these works, on any page:
+Any of these works:
 
 - **The folder button** at the top left.
-- **Drop a file** anywhere on the window. On Batch, drop a folder.
+- **Drop a file** anywhere on the window.
 - **Ctrl+O.**
 - **Ctrl+V** pastes an image, or an image file you copied in your file manager.
 
 You can also open an image straight from your file manager with *Open with → bg-be-gone*.
+
+An image stays on the page it was opened on. Batch has no room for a single image, so one dropped there opens on Single; drop a folder on Batch instead.
 
 bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC, TIFF and BMP.
 

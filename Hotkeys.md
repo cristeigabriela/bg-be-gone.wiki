@@ -2,7 +2,7 @@ Every keyboard shortcut and mouse gesture bg-be-gone has, by page, each with a p
 
 **You don't need to learn any of this.** Buttons say their shortcut in their tooltip, and **F1** lists the lot. This page is for when you'd like your hands to stay put.
 
-**On this page**
+### On this page
 
 1. [Everywhere](#everywhere)
 2. [Single and Batch](#single-and-batch)
@@ -49,7 +49,7 @@ Every keyboard shortcut and mouse gesture bg-be-gone has, by page, each with a p
 | **Double-click** | Flip a panel between *fit* and 100%. |
 | **Right-click** | Rotate, flip, fit, 100% or reset that panel. |
 
-Source and Result each keep their own view, so you can stare at one edge at 100% while the other side stays whole.
+The mouse rows are for Single's two panels; Batch's tiles just take a click. Source and Result each keep their own view, so you can stare at one edge at 100% while the other side stays whole.
 
 <p align="center">
   <img src="images/hotkeys-single-zoom.png" alt="Single, with the Result panel double-clicked to 100% on the edge of a drawn character's hair" width="900">
