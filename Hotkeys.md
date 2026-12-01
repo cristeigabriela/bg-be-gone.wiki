@@ -154,7 +154,7 @@ A click on empty ground, or a box, starts a **draft**: its outline shows before 
 | **Ctrl+S** | Save what Result shows. |
 
 <p align="center">
-  <img src="images/hotkeys-segment-pan.gif" alt="Source zoomed in on the character's face, panning down to her hand and sweater while Space is held; the pointer's badge hides during the pan. Art by froggercube (Bluesky)." width="385">
+  <img src="images/hotkeys-segment-pan.gif" alt="Source zoomed in on the character's face, panning down to the hand and sweater while Space is held; the pointer's badge hides during the pan. Art by froggercube (Bluesky)." width="385">
   <br><sub>Zoomed in, hold <b>Space</b> and drag. The badge steps aside while you pan, so a stray click can't keep anything.</sub>
 </p>
 
