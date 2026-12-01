@@ -55,11 +55,15 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
   | --- | --- | --- |
   | General (objects, scenes) | BiRefNet General | Almost everything. The default. |
   | Person / portrait | BiRefNet Portrait | People, hair. |
-  | Anime / illustration | IS-Net Anime | Flat-colored drawings. |
+  | Anime / illustration | [ToonOut](https://huggingface.co/joelseytre/toonout) (MIT) with PyTorch, IS-Net Anime without | Anime and other drawings. |
   | Fast (lower quality) | U²-Net | Old or slow machines. |
   | Custom model… | any you pick | Shows a **Model** row with the whole list. |
 
   The row's subtitle names the model, its download size and the video memory it needs, so nothing surprises you.
+
+  ToonOut is BiRefNet fine-tuned on anime. It keeps white and light fills solid, where IS-Net Anime can leave holes. Art drawn over a photo or a screenshot can keep chunks of that background; *General* handles those better.
+
+  ToonOut runs only on PyTorch, so without it (see **Advanced** below) IS-Net Anime runs, and the row's tooltip says *ToonOut needs PyTorch*.
 
 - **Alpha matting**, under Subject, works the edges again for hair and fur. It's a little slower. Switching it changes the result on screen without running the model again.
 - **The background** is the button in Result's header (it says *Transparent* at first). Pick transparent, a blur of the original, white, black, green screen, or a color of your own. Blur has a strength that looks the same on any photo size.

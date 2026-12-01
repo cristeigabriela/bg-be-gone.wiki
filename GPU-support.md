@@ -13,7 +13,7 @@
 Two words used throughout:
 
 - **ONNX Runtime** runs most of bg-be-gone's models. It reaches a GPU through a *provider*: CUDA (NVIDIA), ROCm (AMD), or DirectML (any DirectX 12 GPU, on Windows).
-- **PyTorch** is a second engine, added for recent AMD and NVIDIA cards. It runs BiRefNet and Segment's SAM models faster, and in less VRAM.
+- **PyTorch** is a second engine, added for recent AMD and NVIDIA cards. It runs BiRefNet and Segment's SAM models faster, and in less VRAM. It also runs ToonOut, the anime Subject's model, which only PyTorch can run.
 
 ---
 

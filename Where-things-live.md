@@ -6,7 +6,7 @@
 
 | What | Linux | Windows |
 | --- | --- | --- |
-| SAM models, and BiRefNet for PyTorch | `~/.cache/bg-be-gone/models/` | `%LOCALAPPDATA%\bg-be-gone\models\` |
+| SAM models, and BiRefNet and ToonOut for PyTorch | `~/.cache/bg-be-gone/models/` | `%LOCALAPPDATA%\bg-be-gone\models\` |
 | rembg models (BiRefNet for ONNX Runtime, and the rest) | `~/.rembg/` (`~/.u2net/` with older rembg) | `%LOCALAPPDATA%\bg-be-gone\u2net\` |
 | Settings (`settings.json`, `seg.json`) | `~/.config/bg-be-gone/` | `%LOCALAPPDATA%\bg-be-gone\config\` |
 | The log | `~/.cache/bg-be-gone-worker.log` | `%LOCALAPPDATA%\bg-be-gone\bg-be-gone-worker.log` |
