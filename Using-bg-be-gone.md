@@ -36,7 +36,7 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
 ## Single: one image
 
 <p align="center">
-  <img src="images/using-single.png" alt="The Single page: a drawing on the left, and on the right the same drawing with its background removed" width="900">
+  <img src="images/using-single.png" alt="The Single page: a drawing on the left, and on the right the same drawing with its background removed. Art by froggercube (Bluesky)." width="900">
   <br><sub>Single, after <b>Generate</b>: the source on the left, the cut-out on the right, on a checkerboard where it's transparent.</sub>
 </p>
 
@@ -109,7 +109,7 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
 ## Segment: pick objects
 
 <p align="center">
-  <img src="images/using-segment.png" alt="The Segment page: objects found in a drawing, two of them kept, and Result showing only those" width="900">
+  <img src="images/using-segment.png" alt="The Segment page: objects found in a drawing, two of them kept, and Result showing only those. Art by froggercube (Bluesky)." width="900">
   <br><sub>Segment after <b>Find all objects</b>. The kept objects have a solid blue outline on Source; Result shows only them.</sub>
 </p>
 
