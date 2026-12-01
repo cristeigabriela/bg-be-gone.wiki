@@ -162,7 +162,7 @@ Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. 
 
 | Row | What it does |
 | --- | --- |
-| **Model** | Which size of SAM 2.1 (Meta's Segment Anything) finds objects: Tiny, Small, Base+ or Large. *Auto* checks your free video memory each time it loads, and takes the biggest that fits. The row says which one it picked, and why. |
+| **Model** | Which model finds objects: SAM 2.1 (Meta's Segment Anything) in Large, Base+, Small or Tiny, or the small MobileSAM. *Auto* checks your free video memory each time it loads, and takes the biggest that fits. The row says which one it picked, and why. |
 | **Detail** | How finely Find all objects looks. |
 | **Alpha matting** | Softer edges for hair and fur, in Result and in what's saved. It's the same setting as Single's. |
 | **Clean up specks and holes** | Drops stray dots and fills pinholes. Turn it off to keep tiny parts and real openings. |
