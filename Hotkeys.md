@@ -30,7 +30,7 @@ Every keyboard shortcut and mouse gesture bg-be-gone has, by page, each with a p
 | **F1** | Help, with this list in it. |
 
 <p align="center">
-  <img src="images/hotkeys-help.png" alt="The help dialog, listing the keyboard shortcuts" width="560">
+  <img src="images/hotkeys-help.png" alt="The How to use bg-be-gone dialog, scrolled to where the Segment gestures end and the Keyboard &amp; mouse list begins: Ctrl+O, Ctrl+V, Ctrl+Return, Esc, page switching, and Enter or Esc in Edit shape." width="560">
   <br><sub><b>F1</b>, from any page. The keyboard list sits at the bottom, under Segment's gestures.</sub>
 </p>
 

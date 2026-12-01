@@ -65,7 +65,7 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
 - **The background** is the button in Result's header (it says *Transparent* at first). Pick transparent, a blur of the original, white, black, green screen, or a color of your own. Blur has a strength that looks the same on any photo size.
 - **Animations:** every frame is cut out, and the result saves in the source's format. GIF only knows "see-through" and "not", so a transparent GIF gets hard edges. Animated WebP keeps the soft ones.
 - **The two panels** each have their own view. Scroll zooms, drag pans, double-click flips between *fit* and 100%. The header buttons, or a right-click, rotate and flip.
-- **Advanced**, when it's there, picks the engine (PyTorch or ONNX Runtime) and full precision. [GPU support](GPU-support) explains when you'd want either.
+- **Advanced**, when it's there, picks the engine that runs the model (PyTorch or ONNX Runtime), and full precision instead of the default half. [GPU support](GPU-support) explains when you'd want either.
 
 > [!TIP]
 > The footer names the device that actually ran the model, like *AMD (ROCm)* or *CPU*. If you were hoping for your GPU and see *CPU*, [GPU support](GPU-support) is the page for you.
@@ -91,15 +91,15 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
 ### The details
 
 - **The gallery** shows 20 tiles at a time; the **Show 20 more** tile at the end adds the next 20. Click a tile, or its check, to keep it in the run or leave it out. *Select all* and *Select none* do the lot.
-- **Output** is the batch's own, separate from Single's: **Remove** the background, **Blur** it, or put the subject on a color (**Colour**, as the app spells it). The preview shows it on a sample picture. Subject and Alpha matting come from the sidebar, shared with Single.
+- **Output** is the batch's own, separate from Single's: **Remove** the background, **Blur** it, or put the subject on a **Color**. The preview shows it on a sample picture. Subject and Alpha matting come from the sidebar, shared with Single.
 - **Format.** **Original**, the default, keeps each image's own format. An image only becomes PNG when its own format can't hold the result:
   - JPEG, BMP and GIF with a transparent background (no transparency, or no soft edges),
   - HEIC, which bg-be-gone reads but can't write.
 
-  The Output card counts those, and the name preview says why. **PNG**, **WebP** and **JPEG** write every still in that one format (JPEG only with Blur or **Colour**).
+  The Output card counts those, and the name preview says why. **PNG**, **WebP** and **JPEG** write every still in that one format (JPEG only with **Blur** or **Color**).
 - **Rename pattern.** `{name}` is the original file name and `{n}` its number in the run, so `{name}_nobg` turns `cat.jpg` into `cat_nobg.png`. The first image's result name shows beside it as you type.
 - **Nothing is ever overwritten.** If a name is taken, the result gets ` (2)`, ` (3)` and so on, even when the output folder *is* the input folder.
-- **A bad file doesn't stop the run.** Each tile shows how its image went: waiting, working, done or failed. When the run ends, a toast says how it went. If anything failed, a dialog lists each file and why, with **Open folder** to go and look.
+- **A bad file doesn't stop the run.** Each tile shows how its image went: waiting, working, done or failed. When the run ends, a short note at the bottom says how it went. If anything failed, a dialog lists each file and why, with **Open folder** to go and look.
 - **Animations** (GIF, WebP and animated PNG) keep every frame and their own format; the Format choice is for stills. A running tile counts its frames.
 
 [↑ On this page](#on-this-page)
