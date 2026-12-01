@@ -1,4 +1,4 @@
-**Download the `directml` Setup, run it, and you're done.** The rest of this page is for when you want something other than the usual.
+**Download the `directml` Setup, run it, and you're done.** The rest of this page is for the curious, the particular, and anyone building from source.
 
 ### On this page
 
@@ -41,7 +41,7 @@ Every variant comes twice: an installer (`…-win64-setup.exe`) and a [portable 
 | `cuda` | NVIDIA cards before the RTX 50 series. On an RTX 50, use `directml`. |
 | `seg` | Segmentation only, without background removal. Much smaller, and runs on the CPU. |
 
-Not sure? `directml`.
+Not sure? `directml`. When in doubt, the boring answer is the right one.
 
 [↑ Top](#on-this-page)
 
@@ -53,8 +53,8 @@ Not sure? `directml`.
 
 - **Start Menu and *Open with*:** the entry is called **bg-be-gone**. It also shows up under *Open with* for every image type it reads (PNG, JPEG, WebP, GIF, AVIF, HEIC/HEIF, BMP and TIFF), without taking over your default viewer. A desktop shortcut is offered, unticked.
 - **The model, during setup:** it offers to download BiRefNet General (about 1 GB), the default background-removal model. Untick it, and the app downloads it the first time you remove a background.
-- **PyTorch for your GPU** (`directml` only): Setup checks your GPU before it shows its options. If bg-be-gone has a PyTorch build for it, the option is there, ticked, with its download size. Details below.
-- **Upgrades are safe:** the new version unpacks beside the old one and takes over only once it passes a start-up check. If it doesn't start, the old one stays.
+- **PyTorch for your GPU** (`directml` only): Setup checks your GPU before it shows its options. If bg-be-gone has a PyTorch build for it, the option is there, ticked, with its download size. Saying yes is usually worth it. Details below.
+- **Upgrades are safe:** the new version unpacks beside the old one and takes over only once it passes a start-up check. If it doesn't start, the old one stays, none the wiser.
 - **Uninstalling removes only what Setup installed.** It stops if bg-be-gone is still running. Your models and settings stay.
 
 <details>
@@ -69,7 +69,7 @@ PyTorch runs BiRefNet and Segment's SAM models faster, and in less VRAM, than Di
 | Intel, AMD integrated graphics, anything else | Nothing: DirectML runs everything | none |
 
 - **DirectML stays underneath.** If PyTorch can't run a model, DirectML takes over. If the PyTorch download or its check fails, the DirectML install still works.
-- **It downloads in a console window,** so you can watch the progress. The window waits for Enter at the end.
+- **It downloads in a console window,** so you can watch the progress, if that's your kind of thing. The window waits for Enter at the end.
 - **Upgrades put PyTorch back in.** Every version installs a fresh worker, so the option comes ticked again on each upgrade. Untick it to stay on DirectML.
 - **No PyTorch option on your NVIDIA card?** The driver may be older than 580. Update it, then run Setup again.
 
@@ -81,7 +81,7 @@ PyTorch runs BiRefNet and Segment's SAM models faster, and in less VRAM, than Di
 
 ## The portable zip
 
-**Unzip it anywhere and run it.** Nothing is installed, so there's no Start Menu entry, *Open with* or uninstaller.
+**Unzip it anywhere and run it.** Nothing is installed, so there's no Start Menu entry, *Open with* or uninstaller. When you're done with it, deleting the folder is the whole ceremony.
 
 - **To start it,** run `BgBeGone.cmd`. It keeps a console open with the app's output, handy when something misbehaves.
 - **For a windowless start,** point a shortcut at `bin\pythonw.exe -m bg_be_gone_launch`.
@@ -108,7 +108,7 @@ If PowerShell says "running scripts is disabled on this system", run `powershell
 - **PyTorch by default.** Before anything downloads, it says which GPU it found and what PyTorch it adds, with the size, the same way Setup does. `-NoPyTorch` skips it.
 - **Re-running updates in place.** A failed worker build keeps the previous worker.
 - **It never overwrites a file it didn't create.** If one is in the way, it stops before changing anything.
-- **A failed step fails the install,** naming the step. It never says "Installed" when it isn't.
+- **A failed step fails the install,** naming the step. It never says "Installed" just to be polite.
 - **The model comes last.** Press Ctrl+C to skip it; the app downloads it on first use.
 
 <details>
@@ -128,7 +128,7 @@ If PowerShell says "running scripts is disabled on this system", run `powershell
 </details>
 
 > [!NOTE]
-> 💡 **Gotcha: `%` in paths.** Install paths may hold spaces, accents and even `%` signs. One Windows limit remains: the shell expands `%VAR%` in a file handed to a shortcut. So a photo under a folder named like `%TEMP%` has to be opened from the app, not dropped on its Start Menu entry. With `-Msys2Root`, the install folder itself must not hold a `%`.
+> 💡 **Gotcha: `%` in paths.** Install paths may hold spaces, accents and even `%` signs, if you like to live dangerously. One Windows limit remains: the shell expands `%VAR%` in a file handed to a shortcut. So a photo under a folder named like `%TEMP%` has to be opened from the app, not dropped on its Start Menu entry. With `-Msys2Root`, the install folder itself must not hold a `%`.
 
 [↑ Top](#on-this-page)
 
@@ -136,7 +136,7 @@ If PowerShell says "running scripts is disabled on this system", run `powershell
 
 ## Uninstalling
 
-**Installed with Setup?** Use *Settings → Apps → Installed apps*, or **Uninstall bg-be-gone** in the Start Menu. Close bg-be-gone first: the uninstaller stops if it's still running. Your models and settings stay; see [Where things live](Where-things-live) to remove those by hand.
+**Installed with Setup?** Use *Settings → Apps → Installed apps*, or **Uninstall bg-be-gone** in the Start Menu. Close bg-be-gone first: the uninstaller stops if it's still running. Your models and settings stay, in case you come back; see [Where things live](Where-things-live) to remove those by hand.
 
 **The portable zip?** Delete its folder.
 

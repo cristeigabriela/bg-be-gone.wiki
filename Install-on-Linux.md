@@ -1,4 +1,4 @@
-**Grab the AppImage for your GPU, `chmod +x` it, and run it.** Not sure which one? The `cpu` one always works.
+**Grab the AppImage for your GPU, `chmod +x` it, and run it.** Not sure which one? The `cpu` one always works: slower, but never wrong.
 
 ### On this page
 
@@ -23,7 +23,7 @@
 
 Each release also has a `SHA256SUMS` file, if you like to check what you downloaded (`sha256sum -c SHA256SUMS --ignore-missing`).
 
-The first background removal downloads its model (BiRefNet General, about 1 GB). The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU.
+The first background removal downloads its model (BiRefNet General, about 1 GB). The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU. After that, everything works offline, train tunnels included.
 
 [↑ Top](#on-this-page)
 
@@ -49,7 +49,7 @@ ONNX Runtime's ROCm provider (the part that talks to AMD GPUs) ships precompiled
 
 - **`rocm`** covers the chips AMD builds for: RX 6800/6900, RX 7000 and Instinct.
 - **`rocm-gfx1031`** covers the RX 6700 XT / 6750 XT, which AMD ships no code for. It bundles a provider built for that chip.
-- **On the wrong card,** either one still works, just on the CPU. Then the `cpu` AppImage is the same experience in a smaller download.
+- **On the wrong card,** either one still works, just on the CPU. Then the `cpu` AppImage is the same experience in a smaller download, and your bandwidth will thank you.
 
 bg-be-gone never makes your card pretend to be another one. [GPU support](GPU-support#amd-why-your-gpu-is-never-impersonated) tells that story, and how to get another AMD card accelerated.
 
@@ -84,7 +84,7 @@ cd bg-be-gone
 - **The default model:** it offers to download BiRefNet General (about 1 GB), so the first run works offline. Yes is the default.
 - **PyTorch:** on an AMD Radeon RX 5000 to 9000, or an NVIDIA RTX 20 or newer (GTX 16 too) with driver 580 or later, it offers PyTorch for BiRefNet and Segment, which runs faster. Yes is the default; it says the size first (1.5 to 2.8 GB). If PyTorch can't run, it's taken out again and ONNX Runtime carries on.
 - **On AMD,** it checks the ROCm provider has code for your chip, then runs a small model on the GPU before it calls acceleration working. If your distro's ROCm runtime is missing, it names the packages to install and uses the CPU. [GPU support](GPU-support#what-installsh-sets-up-per-vendor) has the details.
-- **Keep the folder where it is:** the app runs from the clone. After moving it, run `./install.sh` again.
+- **Keep the folder where it is:** the app runs from the clone. It doesn't like surprise moves; after one, run `./install.sh` again.
 - **Re-running is safe,** and redetects your GPU. Run it again after a driver or ROCm upgrade.
 
 > [!NOTE]
@@ -111,7 +111,7 @@ cd bg-be-gone
 
 ## Uninstalling
 
-**An AppImage?** Delete the file.
+**An AppImage?** Delete the file. That's the whole goodbye.
 
 **Installed from source?** Run `./uninstall.sh` in the clone. It removes the app menu entry, the icon and the `bg-be-gone` command.
 

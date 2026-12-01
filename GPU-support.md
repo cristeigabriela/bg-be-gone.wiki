@@ -1,4 +1,4 @@
-**bg-be-gone uses your GPU when it safely can, and the CPU when it can't.** The footer always says which one a run used, so you never have to guess.
+**bg-be-gone uses your GPU when it safely can, and the CPU when it can't.** The footer always names the device a run actually used, so a CPU result never poses as a GPU one.
 
 ### On this page
 
@@ -36,7 +36,7 @@ Two words used throughout:
 | AMD Radeon RX 5000 to 9000 | AMD's ROCm build, for your chip's own target | 1.1 to 1.6 GB | 1.5 to 2 GB |
 | NVIDIA RTX 20 or newer (GTX 16 too), driver 580 or later | PyTorch's CUDA build | about 2 GB | about 2.8 GB |
 
-Intel GPUs and AMD's integrated graphics stay on DirectML (Windows) or ONNX Runtime (Linux).
+Intel GPUs and AMD's integrated graphics don't get PyTorch: they stay on DirectML (Windows) or ONNX Runtime (Linux).
 
 [↑ Top](#on-this-page)
 
@@ -44,7 +44,7 @@ Intel GPUs and AMD's integrated graphics stay on DirectML (Windows) or ONNX Runt
 
 ## PyTorch or ONNX Runtime
 
-**You don't need to touch this.** With PyTorch installed, bg-be-gone prefers it, and falls back to ONNX Runtime on its own.
+**You don't need to touch this.** With PyTorch installed, bg-be-gone prefers it, and falls back to ONNX Runtime on its own. This section is here for the knob-twiddlers among us.
 
 The choice lives in **Model → Advanced → Engine**, in the sidebar. Segment's sidebar shows the same row. Without PyTorch installed, the row stays hidden.
 
@@ -67,7 +67,7 @@ The choice lives in **Model → Advanced → Engine**, in the sidebar. Segment's
 
 - **Model → Advanced → Full precision** runs it in full precision (fp32) instead, in about twice the VRAM.
 - **Some models need a second file for it.** The row warns you first: it downloads that copy once, and keeps both.
-- **If half precision gives a broken result on your GPU,** bg-be-gone redoes that image in full precision. It then stays on full precision until bg-be-gone restarts, and the row says so.
+- **If half precision gives a broken result on your GPU,** bg-be-gone redoes that image in full precision. It then stays on full precision until bg-be-gone restarts, and the row says so. You never see the broken one.
 
 [↑ Top](#on-this-page)
 
@@ -75,10 +75,10 @@ The choice lives in **Model → Advanced → Engine**, in the sidebar. Segment's
 
 ## When the GPU runs out of memory
 
-**You still get your image.** If a run fails on the GPU, typically for lack of VRAM, that image is redone on the CPU. The GPU is used again for the next one, once memory frees up.
+**You still get your image, just a little later.** If a run fails on the GPU, typically for lack of VRAM, that image is redone on the CPU instead of failing. The GPU is used again for the next one, once memory frees up.
 
-- **The footer names the device a run actually used.** A CPU result is never reported as a GPU one.
-- **Leaving a page releases its model.** So background removal and segmentation never hold VRAM at the same time.
+- **The footer names the device a run actually used,** so you'll know when the CPU stepped in.
+- **Leaving a page releases its model.** So background removal and segmentation never fight over VRAM.
 
 [↑ Top](#on-this-page)
 
@@ -90,7 +90,7 @@ On Linux, from source, `install.sh` picks the ONNX Runtime build for your GPU, t
 
 - **NVIDIA:** `onnxruntime-gpu` and the CUDA runtime it needs.
 - **AMD:** `onnxruntime-rocm`. It checks the provider holds code for your chip, then runs a small model on the GPU before it calls acceleration working. You need your distro's ROCm runtime; if it's missing, the installer names the packages to install and uses the CPU.
-- **Anything else:** the CPU build.
+- **Anything else:** the CPU build, which asks nothing of your drivers.
 
 The PyTorch builds are the same pairs as on Windows: AMD's ROCm build for your chip's own gfx target (never another chip's), or PyTorch's CUDA build. If PyTorch can't run, it's taken out again, and ONNX Runtime carries on.
 
@@ -104,7 +104,7 @@ The PyTorch builds are the same pairs as on Windows: AMD's ROCm build for your c
 
 ONNX Runtime's ROCm provider ships *precompiled* code for a fixed list of chips. Cards outside it, including every RDNA2 chip except the RX 6800/6900, are commonly made to work by impersonating a sibling with `HSA_OVERRIDE_GFX_VERSION`.
 
-**bg-be-gone never does this, because it isn't safe.** An RX 6750 XT (gfx1031, 40 compute units) running gfx1030 code (built for 80 compute units) produces NaN, "not a number", on BiRefNet. Then it hangs the GPU hard enough to force a full reset, taking the desktop with it.
+**bg-be-gone never does this, because it isn't safe.** An RX 6750 XT (gfx1031, 40 compute units) running gfx1030 code (built for 80 compute units) produces NaN, "not a number", on BiRefNet. Then it hangs the GPU hard enough to force a full reset, taking the desktop with it. That's a lot of drama for one cut-out.
 
 Instead, bg-be-gone reads which chips the provider binary actually has code for. It uses the GPU only if your exact chip is there. Otherwise it uses the CPU: slower, but correct, and it can't wedge your machine.
 
@@ -135,7 +135,7 @@ Measured with it on an RX 6750 XT: 0.707 s per image on BiRefNet General, correc
 <details>
 <summary><b>Another AMD card</b></summary>
 
-That repo's `./build.sh` builds a provider for any target, for example `ARCH=gfx1032 ./build.sh`. It carries the five upstream patches needed to compile against a current distro ROCm. Expect it to take 40 minutes or more.
+That repo's `./build.sh` builds a provider for any target, for example `ARCH=gfx1032 ./build.sh`. It carries the five upstream patches needed to compile against a current distro ROCm. Expect it to take 40 minutes or more: a good time for that tea.
 
 First, check whether you need it at all. If this prints your chip, the stock wheel already covers you:
 

@@ -14,7 +14,7 @@
 
 On Linux, `~/.cache` and `~/.config` follow `XDG_CACHE_HOME` and `XDG_CONFIG_HOME` when you set them.
 
-**The menu's *Open log*** opens the log for you, so you don't need to remember any of this.
+**The menu's *Open log*** opens the log for you, so nobody has to memorize this table.
 
 > [!TIP]
 > Uninstalling leaves all of these in place, so a reinstall doesn't download a gigabyte of models again. To reclaim the space, delete the folders above. On Windows, `.\uninstall.ps1 -Purge` does it for source installs.
@@ -38,11 +38,11 @@ On Linux, `~/.cache` and `~/.config` follow `XDG_CACHE_HOME` and `XDG_CONFIG_HOM
 
 **bg-be-gone tells you, in plain words, and keeps the details in the log.**
 
-- **Errors stay on screen** until you dismiss them, each with an **Open log** button for the details.
+- **Errors stay on screen** until you dismiss them, each with an **Open log** button for the details. None of them slips by while you're off making tea.
 - **If the background process stops,** a banner says so, with where its log is, and offers **Restart**.
 - **Cancel, or Esc,** stops any run: a single image, an animation, a batch, a segmentation, or a first model download.
 
-When you report a bug, the log is the most useful thing to attach. Skim it first for anything private, such as file names.
+When you report a bug, the log is the most useful thing to attach. Skim it first for anything private, such as file and folder names. A folder called `Taxes 2025` is nobody's business but yours.
 
 > [!NOTE]
 > The background process (the *worker*) is a separate program that loads the models and runs them, so the window never freezes. That's why it can stop on its own, and why **Restart** brings it back without closing the app.
