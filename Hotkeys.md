@@ -85,16 +85,21 @@ Segment does the most, so it has the most keys. The badge beside the pointer alw
 | **Ctrl+Shift+A** | Keep none. |
 | **Right-click** | Everything for that spot: the objects there, *Find object here*, cut, Edit shape, delete, show in the list, fit, 100%. |
 
-In the **Objects list**, **E** or **Enter** on a row opens Edit shape for it.
+In the **Objects panel** on the right:
+
+| Keys | Does |
+| --- | --- |
+| **E** or **Enter** on a row | Edit shape of that object. |
+| **Right-click** a row, or **Menu** or **Shift+F10** on it | That row's actions: Keep or Un-keep, Edit shape, Rename…, Delete and more. |
 
 <p align="center">
-  <img src="images/hotkeys-segment-ctrl.png" alt="Segment with Ctrl held over a kept object: the badge reads Cut, naming the part and the object it comes out of. Art by froggercube (Bluesky)." width="900">
-  <br><sub>Holding <b>Ctrl</b> over a kept object: the badge switches from ＋ Keep to − Cut before you click, so nothing happens by surprise.</sub>
+  <img src="images/hotkeys-segment-ctrl.png" alt="Segment with Ctrl held over a flower inside the kept character: the badge reads Cut Object 11 from Object 1, the flower is hatched, and its row is highlighted in the Objects panel. Art by froggercube (Bluesky)." width="900">
+  <br><sub>Holding <b>Ctrl</b> over a flower inside the kept character: the badge switches to − Cut before you click, and the hatch shows exactly what would leave Result. Nothing happens by surprise.</sub>
 </p>
 
 <p align="center">
-  <img src="images/hotkeys-segment-walk.png" alt="Segment with the badge showing 2 of 3 while walking through stacked objects. Art by froggercube (Bluesky)." width="900">
-  <br><sub><b>Shift+scroll</b> over a spot with three objects stacked: the badge's diamonds show which one a click would take.</sub>
+  <img src="images/hotkeys-segment-walk.png" alt="Segment with the badge reading 2 of 3, Object 10, over a flower in the character's hair, and Object 10's row highlighted in the Objects panel. Art by froggercube (Bluesky)." width="900">
+  <br><sub><b>Shift+scroll</b> over a flower in the hair, where three objects are stacked: the badge's diamonds show which one a click would take, and its row lights up in the Objects panel.</sub>
 </p>
 
 ### A new object
@@ -113,13 +118,13 @@ A click on empty ground, or a box, starts a **draft**: its outline shows before 
 | **Esc** | Discard it. |
 
 <p align="center">
-  <img src="images/hotkeys-segment-draft-undo.gif" alt="A box draft with three points; Ctrl+Z removes them one at a time. Art by froggercube (Bluesky)." width="900">
-  <br><sub>A box and a few clicks, then <b>Ctrl+Z</b> three times: each press takes back the last point, and the outline follows.</sub>
+  <img src="images/hotkeys-segment-draft-undo.gif" alt="A box draft around the flowers in the character's hair, with a plus point and a minus point; Ctrl+Z takes back the minus point, then the plus point, then the box. Art by froggercube (Bluesky)." width="385">
+  <br><sub>A box, a ＋ point and a − point, then <b>Ctrl+Z</b> three times: the − point goes, then the ＋ point, then the box itself. The outline follows each step.</sub>
 </p>
 
 <p align="center">
-  <img src="images/hotkeys-segment-enter.png" alt="A new object's draft outline, with the bar above reading New object, Discard and Keep. Art by froggercube (Bluesky)." width="900">
-  <br><sub>A draft, ready. <b>Enter</b> keeps it, as the Keep button does; <b>Esc</b> drops it.</sub>
+  <img src="images/hotkeys-segment-enter.png" alt="A new object's draft: a box around a flower in the character's hair with its outline, and the bar above reading New object, Discard and Keep. Art by froggercube (Bluesky)." width="900">
+  <br><sub>A draft, ready. <b>Enter</b> keeps it, as the Keep button does, wherever the focus is on the page; <b>Esc</b> drops it.</sub>
 </p>
 
 ### Edit shape
@@ -135,7 +140,7 @@ A click on empty ground, or a box, starts a **draft**: its outline shows before 
 | **Esc** | Discard: the object stays as it was. |
 
 <p align="center">
-  <img src="images/hotkeys-segment-brush.png" alt="Edit shape with Paint in selected and the brush ring over the drawing. Art by froggercube (Bluesky)." width="900">
+  <img src="images/hotkeys-segment-brush.png" alt="Edit shape on the character, with Paint in selected, a 67 px brush, and the brush ring over the top of the character's hair. Art by froggercube (Bluesky)." width="900">
   <br><sub>Edit shape with <b>2</b> (Paint in). <b>[</b> and <b>]</b> resize the ring; the number between the − and ＋ buttons is its size.</sub>
 </p>
 
@@ -149,7 +154,7 @@ A click on empty ground, or a box, starts a **draft**: its outline shows before 
 | **Ctrl+S** | Save what Result shows. |
 
 <p align="center">
-  <img src="images/hotkeys-segment-pan.gif" alt="Segment zoomed in, panning across the drawing while Space is held. Art by froggercube (Bluesky)." width="900">
+  <img src="images/hotkeys-segment-pan.gif" alt="Source zoomed in on the character's face, panning down to her hand and sweater while Space is held; the pointer's badge hides during the pan. Art by froggercube (Bluesky)." width="385">
   <br><sub>Zoomed in, hold <b>Space</b> and drag. The badge steps aside while you pan, so a stray click can't keep anything.</sub>
 </p>
 
@@ -168,8 +173,8 @@ Esc on Segment backs out of one thing per press, nearest first:
 So a stray Esc never throws away more than the thing you were looking at.
 
 <p align="center">
-  <img src="images/hotkeys-segment-esc.png" alt="Find all objects running: a shimmer sweeps the drawing, and Cancel sits beside the button. Art by froggercube (Bluesky)." width="900">
-  <br><sub>Find all objects at work: the shimmer sweeps Source. <b>Esc</b> (or Cancel) stops it, and the list stays as it was.</sub>
+  <img src="images/hotkeys-segment-esc.png" alt="Find all objects running: the button reads Finding… 496 / 1024, Cancel sits beside it, and the footer says Esc cancels Find all. Art by froggercube (Bluesky)." width="900">
+  <br><sub>Find all objects at work: a shimmer sweeps Source and the button counts. <b>Esc</b> (or Cancel) stops it, and the Objects panel stays as it was.</sub>
 </p>
 
 [↑ On this page](#on-this-page)

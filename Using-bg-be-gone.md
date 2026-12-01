@@ -109,11 +109,11 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
 ## Segment: pick objects
 
 <p align="center">
-  <img src="images/using-segment.png" alt="The Segment page: objects found in a drawing, two of them kept, and Result showing only those. Art by froggercube (Bluesky)." width="900">
-  <br><sub>Segment after <b>Find all objects</b>. The kept objects have a solid blue outline on Source; Result shows only them.</sub>
+  <img src="images/using-segment.png" alt="The Segment page after Find all objects: the character and two clusters of leaves kept, with blue outlines on Source, Result showing only them, and the Objects panel on the right with their eyes open. Art by froggercube (Bluesky)." width="900">
+  <br><sub>Segment after <b>Find all objects</b>, with three objects kept: the character and the leaves in two corners. Kept objects have a solid blue outline on Source, Result shows only them, and their eyes are open in the Objects panel.</sub>
 </p>
 
-Segment is one workspace: **Source**, where you click; **Result**, which shows what Save will write; and the **Objects** list, which the button at the top left shows and hides. In a wide window the list sits beside Source; in a narrower one it slides over it while you need it.
+Segment is one workspace: **Source**, where you click; **Result**, which shows what Save will write; and the **Objects** panel on the right, like a drawing app's layers. The button at the right end of the toolbar shows and hides it. In a wide window it docks after Result; in a narrower one it slides in over Result while you need it.
 
 ### The short version
 
@@ -124,7 +124,7 @@ Segment is one workspace: **Source**, where you click; **Result**, which shows w
 
 ### Finding objects
 
-- **Find all objects** scans the whole picture. A soft shimmer sweeps Source while it works, and the objects it finds arrive as **suggestions**: faint outlines, not kept yet. **Detail**, in the sidebar, sets how finely it looks; finer finds more, but takes longer. Esc stops it, and the list stays as it was.
+- **Find all objects** scans the whole picture. A soft shimmer sweeps Source while it works, and the objects it finds arrive as **suggestions**: faint outlines, not kept yet. **Detail**, in the sidebar, sets how finely it looks; finer finds more, but takes longer. Esc stops it, and the Objects panel stays as it was.
 - **Click on nothing known**, or **drag a box** around something, and a **new object** starts. Its outline shows first, as a draft, before anything is kept:
   - click to add a part (＋), Ctrl-click to take one away (−),
   - drag the box's handles to resize it,
@@ -144,14 +144,15 @@ What a click does depends on where it lands. The badge by the pointer says which
 | ↩ | a hole a cut left | **Puts** the cut back. |
 
 - **Objects inside objects:** a face sits inside a person, an eye inside the face. **Shift+scroll**, or **Up** and **Down**, walks through everything under the pointer, and the badge shows where you are (◆◇◇ *1 of 3*).
-- **Whole photo**, the list's first row, keeps everything at once. Then Ctrl-click to cut out what shouldn't be there: handy when it's easier to say what goes than what stays.
-- **The Objects list** has one row per object, with an eye to keep or un-keep it. Objects found inside another sit under it, and the arrow beside a row folds them away. The list's ⋮ menu has **Keep all wholes**, **Keep none** (Ctrl+Shift+A) and **Combine…**. Each row's own menu has **Edit shape**, **Rename…**, **Delete** and more.
-- **Combine** makes several kept objects one: choose *Combine…*, check them in the list or click them, then click **Combine**.
+- **Whole photo**, the panel's first row, keeps everything at once. Then Ctrl-click to cut out what shouldn't be there: handy when it's easier to say what goes than what stays.
+- **The Objects panel** has one row per object, with an eye to keep or un-keep it. Objects found inside another sit under it, and the arrow beside a row folds them away. The ⋮ at the panel's top has **Keep all wholes**, **Keep none** (Ctrl+Shift+A) and **Combine…**.
+- **A row's own actions** (**Edit shape**, **Rename…**, **Delete** and more) are on a right-click, or the Menu key or Shift+F10 when the row has the focus.
+- **Combine** makes several kept objects one: choose *Combine…*, check them in the panel or click them, then click **Combine**.
 - **Undo and redo** (Ctrl+Z, Ctrl+Shift+Z) cover all of it, and their tooltips name the step they'll take back.
 
 ### Fixing an object's shape
 
-Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. Point at the object and press **E**, or press Enter on its row in the list.
+Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. Point at the object and press **E**, or press Enter on its row in the Objects panel.
 
 - **Points** (1) adds and removes points, like a new object's.
 - **Paint in** (2) and **Paint out** (3) are a brush. It follows the picture's edges, so paint stops at an outline instead of spilling past it, and you see where it lands while you drag. Keep the brush's center on what you're painting. Hold **Shift** to paint the whole disc instead.
