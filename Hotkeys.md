@@ -57,8 +57,8 @@ The mouse rows are for Single's two panels; Batch's tiles just take a click. Sou
 </p>
 
 <p align="center">
-  <img src="images/hotkeys-batch-running.png" alt="Batch while it runs: some tiles done, one working, the rest waiting, and Cancel enabled" width="900">
-  <br><sub>Mid-batch: six tiles done, one working, one waiting its turn, and the footer counting. <b>Esc</b> here stops the run; the finished images stay in the output folder. (The artists are credited on <a href="Using-bg-be-gone#batch-a-whole-folder">Using bg-be-gone</a>.)</sub>
+  <img src="images/hotkeys-batch-running.png" alt="Batch while it runs: six fan-art tiles done, one working, one waiting, and Cancel enabled. Art, tile by tile from top left: soichi, 河川敷 (tatamintatamin), DAiN, chisi (diezmil10000), SuperSonicSoda, Guin, 山田一族。 (yamada_doujin), JAZZ JACK." width="900">
+  <br><sub>Mid-batch: six tiles done, one working, one waiting its turn, and the footer counting. <b>Esc</b> here stops the run; the finished images stay in the output folder.</sub>
 </p>
 
 [↑ On this page](#on-this-page)

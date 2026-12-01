@@ -8,7 +8,7 @@ They all start the same way: open an image, let the model think, save what you l
 2. [Single: one image](#single-one-image)
 3. [Batch: a whole folder](#batch-a-whole-folder)
 4. [Segment: pick objects](#segment-pick-objects)
-5. [Cancelling, and when things go wrong](#cancelling-and-when-things-go-wrong)
+5. [Canceling, and when things go wrong](#canceling-and-when-things-go-wrong)
 
 Every shortcut, with a picture of the moment it helps, is on [Hotkeys](Hotkeys).
 
@@ -55,14 +55,14 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
   | --- | --- | --- |
   | General (objects, scenes) | BiRefNet General | Almost everything. The default. |
   | Person / portrait | BiRefNet Portrait | People, hair. |
-  | Anime / illustration | IS-Net Anime | Flat-coloured drawings. |
+  | Anime / illustration | IS-Net Anime | Flat-colored drawings. |
   | Fast (lower quality) | U²-Net | Old or slow machines. |
   | Custom model… | any you pick | Shows a **Model** row with the whole list. |
 
   The row's subtitle names the model, its download size and the video memory it needs, so nothing surprises you.
 
 - **Alpha matting**, under Subject, works the edges again for hair and fur. It's a little slower. Switching it changes the result on screen without running the model again.
-- **The background** is the button in Result's header (it says *Transparent* at first). Pick transparent, a blur of the original, white, black, green screen, or a colour of your own. Blur has a strength that looks the same on any photo size.
+- **The background** is the button in Result's header (it says *Transparent* at first). Pick transparent, a blur of the original, white, black, green screen, or a color of your own. Blur has a strength that looks the same on any photo size.
 - **Animations:** every frame is cut out, and the result saves in the source's format. GIF only knows "see-through" and "not", so a transparent GIF gets hard edges. Animated WebP keeps the soft ones.
 - **The two panels** each have their own view. Scroll zooms, drag pans, double-click flips between *fit* and 100%. The header buttons, or a right-click, rotate and flip.
 - **Advanced**, when it's there, picks the engine (PyTorch or ONNX Runtime) and full precision. [GPU support](GPU-support) explains when you'd want either.
@@ -77,46 +77,26 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
 ## Batch: a whole folder
 
 <p align="center">
-  <img src="images/using-batch.png" alt="The Batch page: a grid of fan-art tiles, several flipped to show their cut-outs" width="900">
-  <br><sub>Batch, after a run. Each tile has a tick; the round button on a finished one flips it between the original and its result.</sub>
+  <img src="images/using-batch.png" alt="The Batch page: a grid of eight fan-art tiles of Suletta and Miorine, four of them flipped to show their cut-outs. Art, tile by tile from top left: soichi, 河川敷 (tatamintatamin), DAiN, chisi (diezmil10000), SuperSonicSoda, Guin, 山田一族。 (yamada_doujin), JAZZ JACK." width="900">
+  <br><sub>Batch, after a run. Each tile has a check; the round button on a finished one flips it between the original and its result.</sub>
 </p>
-
-<details>
-<summary>Whose art is this?</summary>
-
-Fan art of Suletta and Miorine, used with credit. Thank you all.
-
-| Tile | Artist |
-| --- | --- |
-| Astronauts | [soichi](https://www.pixiv.net/artworks/125577259) |
-| Date outfits | [河川敷](https://x.com/tatamintatamin/status/1614149362699087873) |
-| Flag and medic | [DAiN](https://x.com/whoisdain/status/2096504248163000516) |
-| Holding hands | [chisi (now diezmil10000)](https://twitter.com/chisiuwu/status/1590709005978341377) |
-| Plaid jacket hug | [SuperSonicSoda](https://twitter.com/SuperSonicSoda_/status/1994699149510381928) |
-| Sweater hug | [Guin](https://twitter.com/guin_730/status/1876294930039218292) |
-| Tanuki plushies | [山田一族。](https://x.com/yamada_doujin) |
-| Tomato chibi | [JAZZ JACK](https://www.pixiv.net/artworks/101746606) |
-
-The drawing on the Single and Segment shots is by bg-be-gone's author.
-
-</details>
 
 ### The short version
 
 1. **Choose an input folder**, or drop one on the page. Its images show up as tiles.
 2. **Choose an output folder.**
-3. **Untick** anything you want left out.
+3. **Uncheck** anything you want left out.
 4. **Click Run batch** (or press Ctrl+Return). Then go make tea.
 
 ### The details
 
-- **The gallery** shows 20 tiles at a time; the **Show 20 more** tile at the end adds the next 20. Click a tile, or its tick, to keep it in the run or leave it out. *Select all* and *Select none* do the lot.
-- **Output** is the batch's own, separate from Single's: **Remove** the background, **Blur** it, or put the subject on a **Colour**. The preview shows it on a sample picture. Subject and Alpha matting come from the sidebar, shared with Single.
+- **The gallery** shows 20 tiles at a time; the **Show 20 more** tile at the end adds the next 20. Click a tile, or its check, to keep it in the run or leave it out. *Select all* and *Select none* do the lot.
+- **Output** is the batch's own, separate from Single's: **Remove** the background, **Blur** it, or put the subject on a color (**Colour**, as the app spells it). The preview shows it on a sample picture. Subject and Alpha matting come from the sidebar, shared with Single.
 - **Format.** **Original**, the default, keeps each image's own format. An image only becomes PNG when its own format can't hold the result:
   - JPEG, BMP and GIF with a transparent background (no transparency, or no soft edges),
   - HEIC, which bg-be-gone reads but can't write.
 
-  The Output card counts those, and the name preview says why. **PNG**, **WebP** and **JPEG** write every still in that one format (JPEG only with Blur or Colour).
+  The Output card counts those, and the name preview says why. **PNG**, **WebP** and **JPEG** write every still in that one format (JPEG only with Blur or **Colour**).
 - **Rename pattern.** `{name}` is the original file name and `{n}` its number in the run, so `{name}_nobg` turns `cat.jpg` into `cat_nobg.png`. The first image's result name shows beside it as you type.
 - **Nothing is ever overwritten.** If a name is taken, the result gets ` (2)`, ` (3)` and so on, even when the output folder *is* the input folder.
 - **A bad file doesn't stop the run.** Each tile shows how its image went: waiting, working, done or failed. When the run ends, a toast says how it went. If anything failed, a dialog lists each file and why, with **Open folder** to go and look.
@@ -166,7 +146,7 @@ What a click does depends on where it lands. The badge by the pointer says which
 - **Objects inside objects:** a face sits inside a person, an eye inside the face. **Shift+scroll**, or **Up** and **Down**, walks through everything under the pointer, and the badge shows where you are (◆◇◇ *1 of 3*).
 - **Whole photo**, the list's first row, keeps everything at once. Then Ctrl-click to cut out what shouldn't be there: handy when it's easier to say what goes than what stays.
 - **The Objects list** has one row per object, with an eye to keep or un-keep it. Its menu has **Keep all wholes**, **Keep none** (Ctrl+Shift+A) and **Combine…**. Each row's own menu has **Edit shape**, **Rename…**, **Delete** and more.
-- **Combine** makes several kept objects one: choose *Combine…*, tick them in the list or click them, then click **Combine**.
+- **Combine** makes several kept objects one: choose *Combine…*, check them in the list or click them, then click **Combine**.
 - **Undo and redo** (Ctrl+Z, Ctrl+Shift+Z) cover all of it, and their tooltips name the step they'll take back.
 
 ### Fixing an object's shape
@@ -174,7 +154,7 @@ What a click does depends on where it lands. The badge by the pointer says which
 Sometimes SAM gets close but not quite. **Edit shape** fixes it by hand. Point at the object and press **E**, or press Enter on its row in the list.
 
 - **Points** (1) adds and removes points, like a new object's.
-- **Paint in** (2) and **Paint out** (3) are a brush. It follows the picture's edges, so paint stops at an outline instead of spilling past it. Keep the brush's centre on what you're painting. Hold **Shift** to paint the whole disc instead.
+- **Paint in** (2) and **Paint out** (3) are a brush. It follows the picture's edges, so paint stops at an outline instead of spilling past it. Keep the brush's center on what you're painting. Hold **Shift** to paint the whole disc instead.
 - **[** and **]** make the brush smaller and bigger.
 - **Apply** (Enter) keeps the new shape; **Discard** (Esc) leaves the object as it was.
 
@@ -202,7 +182,7 @@ Sometimes SAM gets close but not quite. **Edit shape** fixes it by hand. Point a
 
 ---
 
-## Cancelling, and when things go wrong
+## Canceling, and when things go wrong
 
 - **Esc stops what's running:** a single image, an animation, a batch, a Find all, or a first model download. On Segment, it first backs out of whatever you're in the middle of. The order is on [Hotkeys](Hotkeys#segment).
 - **Errors stay on screen** until you dismiss them, in plain words, with **Open log** for the details.
