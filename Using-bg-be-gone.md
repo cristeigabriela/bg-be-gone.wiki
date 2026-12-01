@@ -113,7 +113,7 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
   <br><sub>Segment after <b>Find all objects</b>. The kept objects have a solid blue outline on Source; Result shows only them.</sub>
 </p>
 
-Segment is one workspace: **Source** on the left, where you click; **Result** on the right, which shows what Save will write; and the **Objects** list, which the button at the top left shows and hides.
+Segment is one workspace: **Source**, where you click; **Result**, which shows what Save will write; and the **Objects** list, which the button at the top left shows and hides. In a wide window the list sits beside Source; in a narrower one it slides over it while you need it.
 
 ### The short version
 
@@ -145,16 +145,16 @@ What a click does depends on where it lands. The badge by the pointer says which
 
 - **Objects inside objects:** a face sits inside a person, an eye inside the face. **Shift+scroll**, or **Up** and **Down**, walks through everything under the pointer, and the badge shows where you are (◆◇◇ *1 of 3*).
 - **Whole photo**, the list's first row, keeps everything at once. Then Ctrl-click to cut out what shouldn't be there: handy when it's easier to say what goes than what stays.
-- **The Objects list** has one row per object, with an eye to keep or un-keep it. Its menu has **Keep all wholes**, **Keep none** (Ctrl+Shift+A) and **Combine…**. Each row's own menu has **Edit shape**, **Rename…**, **Delete** and more.
+- **The Objects list** has one row per object, with an eye to keep or un-keep it. Objects found inside another sit under it, and the arrow beside a row folds them away. The list's ⋮ menu has **Keep all wholes**, **Keep none** (Ctrl+Shift+A) and **Combine…**. Each row's own menu has **Edit shape**, **Rename…**, **Delete** and more.
 - **Combine** makes several kept objects one: choose *Combine…*, check them in the list or click them, then click **Combine**.
 - **Undo and redo** (Ctrl+Z, Ctrl+Shift+Z) cover all of it, and their tooltips name the step they'll take back.
 
 ### Fixing an object's shape
 
-Sometimes SAM gets close but not quite. **Edit shape** fixes it by hand. Point at the object and press **E**, or press Enter on its row in the list.
+Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. Point at the object and press **E**, or press Enter on its row in the list.
 
 - **Points** (1) adds and removes points, like a new object's.
-- **Paint in** (2) and **Paint out** (3) are a brush. It follows the picture's edges, so paint stops at an outline instead of spilling past it. Keep the brush's center on what you're painting. Hold **Shift** to paint the whole disc instead.
+- **Paint in** (2) and **Paint out** (3) are a brush. It follows the picture's edges, so paint stops at an outline instead of spilling past it, and you see where it lands while you drag. Keep the brush's center on what you're painting. Hold **Shift** to paint the whole disc instead.
 - **[** and **]** make the brush smaller and bigger.
 - **Apply** (Enter) keeps the new shape; **Discard** (Esc) leaves the object as it was.
 
@@ -162,7 +162,7 @@ Sometimes SAM gets close but not quite. **Edit shape** fixes it by hand. Point a
 
 | Row | What it does |
 | --- | --- |
-| **Model** | Which SAM 2.1 model finds objects. *Auto* checks your free video memory each time it loads, and takes the biggest that fits. The row says which one it picked, and why. |
+| **Model** | Which size of SAM 2.1 (Meta's Segment Anything) finds objects: Tiny, Small, Base+ or Large. *Auto* checks your free video memory each time it loads, and takes the biggest that fits. The row says which one it picked, and why. |
 | **Detail** | How finely Find all objects looks. |
 | **Alpha matting** | Softer edges for hair and fur, in Result and in what's saved. It's the same setting as Single's. |
 | **Clean up specks and holes** | Drops stray dots and fills pinholes. Turn it off to keep tiny parts and real openings. |
