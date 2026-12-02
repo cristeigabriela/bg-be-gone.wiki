@@ -46,7 +46,7 @@ Intel GPUs and AMD's integrated graphics don't get PyTorch: they stay on DirectM
 
 **You don't need to touch this.** With PyTorch installed, bg-be-gone prefers it, and falls back to ONNX Runtime on its own. This section is here for the knob-twiddlers among us.
 
-The choice lives in **Model → Advanced → Engine**, in the sidebar. Segment's sidebar shows the same row. Without PyTorch installed, the row stays hidden.
+The choice lives in **Model → Advanced → Engine**, in the sidebar. Segment's sidebar shows the same row, in its own **Advanced**. Without PyTorch installed, the row stays hidden.
 
 | Engine | Does |
 | --- | --- |

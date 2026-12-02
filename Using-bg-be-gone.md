@@ -172,6 +172,13 @@ Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. 
 | **Detail** | How finely Find all objects looks. |
 | **Clean up specks and holes** | Drops stray dots and fills pinholes. Turn it off to keep tiny parts and real openings. |
 | **Smooth edges** | Evens out the dotted fringe where the model is unsure. Turn it off to keep the edge exactly as found. |
+| **Advanced** | Collapsed at first. It holds the three rows below. |
+
+Inside **Advanced**:
+
+| Row | What it does |
+| --- | --- |
+| **Engine** | PyTorch or ONNX Runtime, the same setting as Single's. It shows only when PyTorch is installed; [GPU support](GPU-support#pytorch-or-onnx-runtime) explains it. |
 | **Show overlapping objects after** | How long to rest the pointer before faint lines show the other objects under it. |
 | **Pointer labels** | *Auto* shortens the badge to its glyph once you know the ropes; *Always full* never does. |
 
