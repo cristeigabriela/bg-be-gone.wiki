@@ -6,6 +6,7 @@
 - [Install on Linux](Install-on-Linux)
 - [Using bg-be-gone](Using-bg-be-gone)
 - [Hotkeys](Hotkeys)
+- [Edge quality](Edge-quality)
 
 **When you need it**
 

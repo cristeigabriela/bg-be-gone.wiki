@@ -14,6 +14,7 @@
 | [Install on Linux](Install-on-Linux) | Which AppImage to grab, building from source on your distro, and uninstalling. |
 | [Using bg-be-gone](Using-bg-be-gone) | The three pages: Single, Batch and Segment, and saving what you made. |
 | [Hotkeys](Hotkeys) | Every shortcut, shown in the moment it matters. |
+| [Edge quality](Edge-quality) | Off, Soft, Refined and Finest: finer hair and fur, what each costs, and Compare. |
 
 ## When you need it
 
