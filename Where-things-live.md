@@ -42,6 +42,8 @@ On Linux, `~/.cache` and `~/.config` follow `XDG_CACHE_HOME` and `XDG_CONFIG_HOM
 - **Errors stay on screen** until you dismiss them, each with an **Open log** button for the details. None of them slips by while you're off making tea.
 - **If the background process stops,** a banner says so, with where its log is, and offers **Restart**.
 - **Cancel, or Esc,** stops any run: a single image, an animation, a batch, a segmentation, a refine of the edges, or a first model download.
+- **A model download that stalls picks up where it stopped.** A connection that goes quiet for 15 s, or slows to a crawl, is dropped, and a new one asks for the rest. If it still stalls after five new connections, the download fails, with a message that says so.
+
 When you report a bug, the log is the most useful thing to attach. Skim it first for anything private, such as file and folder names. A folder called `Taxes 2025` is nobody's business but yours.
 
 > [!NOTE]
