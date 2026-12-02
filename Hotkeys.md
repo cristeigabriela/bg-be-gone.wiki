@@ -22,7 +22,7 @@ Every keyboard shortcut and mouse gesture bg-be-gone has, by page, each with a p
 | **Ctrl+O** | Open an image. |
 | **Ctrl+V** | Paste an image, or an image file you copied in your file manager. (In a text field, it pastes text, as you'd hope.) |
 | **Ctrl+Return** | The page's big button: **Generate** on Single, **Run batch** on Batch, **Find all objects** on Segment. |
-| **Esc** | Stop what the page is running. On Segment it backs out of things first; see [below](#esc-one-step-at-a-time). |
+| **Esc** | Stop what the page is running, a refine of the edges too. On Segment it backs out of things first; see [below](#esc-one-step-at-a-time). |
 | **Ctrl+S** | Save the result (Single) or what Result shows (Segment). |
 | **Ctrl+Page Down**, **Ctrl+Page Up** | Next page, previous page. |
 | **Alt+1**, **Alt+2**, **Alt+3** | Single, Batch, Segment. |
@@ -43,7 +43,8 @@ Every keyboard shortcut and mouse gesture bg-be-gone has, by page, each with a p
 | Keys | Does |
 | --- | --- |
 | **Ctrl+Return** | Generate (Single), Run batch (Batch). |
-| **Esc** | Cancel the run. On Batch, the images already done stay in the output folder. |
+| **Esc** | Cancel the run. On Batch, the images already done stay in the output folder. During a refine of the edges on Single, go back to the level Result shows. |
+| **\\** (hold) | [Compare](Edge-quality#compare) on Single: Result shows the model's own edges until you let go. |
 | **Scroll** | Zoom a panel, around the pointer. |
 | **Drag**, or **Space**+drag | Pan a panel. |
 | **Double-click** | Flip a panel between *fit* and 100%. |
@@ -150,6 +151,7 @@ A click on empty ground, or a box, starts a **draft**: its outline shows before 
 | --- | --- |
 | **Scroll** | Zoom, around the pointer. |
 | **Space**+drag, or **middle-drag** | Pan. |
+| **\\** (hold) | [Compare](Edge-quality#compare), with the pointer over Source or Result: Result shows the model's own edges until you let go. |
 | **Ctrl+Return** | Find all objects. |
 | **Ctrl+S** | Save what Result shows. |
 
@@ -168,7 +170,8 @@ Esc on Segment backs out of one thing per press, nearest first:
 4. a question the page asked,
 5. Edit shape,
 6. a running **Find all objects**,
-7. finds still running.
+7. finds still running,
+8. edges being refined, or Soft's edges finishing: they stop, and the level stays.
 
 So a stray Esc never throws away more than the thing you were looking at.
 

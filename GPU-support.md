@@ -13,7 +13,7 @@
 Two words used throughout:
 
 - **ONNX Runtime** runs most of bg-be-gone's models. It reaches a GPU through a *provider*: CUDA (NVIDIA), ROCm (AMD), or DirectML (any DirectX 12 GPU, on Windows).
-- **PyTorch** is a second engine, added for recent AMD and NVIDIA cards. It runs BiRefNet and Segment's SAM models faster, and in less VRAM. It also runs ToonOut, the anime Subject's model, which only PyTorch can run.
+- **PyTorch** is a second engine, added for recent AMD and NVIDIA cards. It runs BiRefNet and Segment's SAM models faster, and in less VRAM. It also runs two models only PyTorch can run: ToonOut, the anime Subject's model, and ViTMatte, for [Edge quality](Edge-quality)'s Refined and Finest.
 
 ---
 
@@ -79,6 +79,7 @@ The choice lives in **Model → Advanced → Engine**, in the sidebar. Segment's
 
 - **The footer names the device a run actually used,** so you'll know when the CPU stepped in.
 - **Leaving a page releases its model.** So background removal and segmentation never fight over VRAM.
+- **A refine of the edges asks first.** [Edge quality](Edge-quality)'s Refined and Finest try the GPU once more when it runs out of memory. If that fails too, or the GPU faults, a toast offers **Run on the CPU**, with about how long it takes. Nothing runs on the CPU until you say so.
 
 [↑ Top](#on-this-page)
 

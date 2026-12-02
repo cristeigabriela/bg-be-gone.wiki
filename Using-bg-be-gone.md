@@ -65,7 +65,8 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
 
   ToonOut runs only on PyTorch, so without it (see **Advanced** below) IS-Net Anime runs, and the row's tooltip says *ToonOut needs PyTorch*.
 
-- **Alpha matting**, under Subject, works the edges again for hair and fur. It's a little slower. Switching it changes the result on screen without running the model again.
+- **Edges**, in Result's header, sets the [Edge quality](Edge-quality): **Off**, **Soft**, **Refined** or **Finest**. The higher levels work the edge again for hair and fur. Changing it redoes only the edges, without running the model again.
+- **Compare**, beside Edges, shows the model's own edges while you hold it, or the **\\** key. It's there after a Refined or Finest result.
 - **The background** is the button in Result's header (it says *Transparent* at first). Pick transparent, a blur of the original, white, black, green screen, or a color of your own. Blur has a strength that looks the same on any photo size.
 - **Animations:** every frame is cut out, and the result saves in the source's format. GIF only knows "see-through" and "not", so a transparent GIF gets hard edges. Animated WebP keeps the soft ones.
 - **The two panels** each have their own view. Scroll zooms, drag pans, double-click flips between *fit* and 100%. The header buttons, or a right-click, rotate and flip.
@@ -95,7 +96,7 @@ bg-be-gone reads PNG (animated too), JPEG, WebP (animated too), GIF, AVIF, HEIC,
 ### The details
 
 - **The gallery** shows 20 tiles at a time; the **Show 20 more** tile at the end adds the next 20. Click a tile, or its check, to keep it in the run or leave it out. *Select all* and *Select none* do the lot.
-- **Output** is the batch's own, separate from Single's: **Remove** the background, **Blur** it, or put the subject on a **Color**. The preview shows it on a sample picture. Subject and Alpha matting come from the sidebar, shared with Single.
+- **Output** is the batch's own, separate from Single's: **Remove** the background, **Blur** it, or put the subject on a **Color**. The preview shows it on a sample picture. Subject comes from the sidebar, shared with Single. The **Edges** row is the same [Edge quality](Edge-quality) setting as on Single and Segment.
 - **Format.** **Original**, the default, keeps each image's own format. An image only becomes PNG when its own format can't hold the result:
   - JPEG, BMP and GIF with a transparent background (no transparency, or no soft edges),
   - HEIC, which bg-be-gone reads but can't write.
@@ -169,7 +170,6 @@ Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. 
 | --- | --- |
 | **Model** | Which model finds objects: SAM 2.1 (Meta's Segment Anything) in Large, Base+, Small or Tiny, or the small MobileSAM. *Auto* checks your free video memory each time it loads, and takes the biggest that fits. The row says which one it picked, and why. |
 | **Detail** | How finely Find all objects looks. |
-| **Alpha matting** | Softer edges for hair and fur, in Result and in what's saved. It's the same setting as Single's. |
 | **Clean up specks and holes** | Drops stray dots and fills pinholes. Turn it off to keep tiny parts and real openings. |
 | **Smooth edges** | Evens out the dotted fringe where the model is unsure. Turn it off to keep the edge exactly as found. |
 | **Show overlapping objects after** | How long to rest the pointer before faint lines show the other objects under it. |
@@ -178,9 +178,16 @@ Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. 
 > [!NOTE]
 > **Clean up** and **Smooth edges** apply to objects found from then on. Objects you already have keep the edges they were found with.
 
+### Edges
+
+**The Edges button in Result's header sets the [Edge quality](Edge-quality),** the same setting as on Single and Batch. Soft, Refined and Finest work the edges of what Result shows again, for hair and fur.
+
+- **The button beside it changes with the state:** **Compare** once edges are refined, **Stop** while they refine, **Refine again** after an edit.
+- **An edit never starts a refine by itself.** Result shows the edit at once, with the model's own edges, and the footer says "out of date" until you press **Refine again**.
+
 ### Saving, and leaving
 
-- **Save…** writes what Result shows, with the same background choices as Single (the button in Result's header). It waits while a find or an edit is still open, and says why beside the button.
+- **Save…** writes what Result shows, with the same background choices as Single (the button in Result's header). It waits while a find or an edit is still open, and says why beside the button. While edges are refining, stopped or out of date, it asks first: **Save when refined**, or **Save as shown**.
 - **Your objects stay** when you switch pages. Leaving Segment frees the model's memory, and unfinished work picks up again when you come back. Opening another image starts fresh.
 
 [↑ On this page](#on-this-page)
@@ -189,10 +196,10 @@ Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. 
 
 ## Canceling, and when things go wrong
 
-- **Esc stops what's running:** a single image, an animation, a batch, a Find all, or a first model download. On Segment, it first backs out of whatever you're in the middle of. The order is on [Hotkeys](Hotkeys#segment).
-- **Errors stay on screen** until you dismiss them, in plain words, with **Open log** for the details.
+- **Esc stops what's running:** a single image, an animation, a batch, a Find all, a refine of the edges, or a first model download. On Segment, it first backs out of whatever you're in the middle of. The order is on [Hotkeys](Hotkeys#segment).
+- **A refine stops differently on each page.** On Single, the level goes back to the one Result shows. On Segment, the level stays, and **Refine again** picks it up.- **Errors stay on screen** until you dismiss them, in plain words, with **Open log** for the details.
 - **If the background process stops,** a banner says so, with where its log is, and offers **Restart**.
 
-bg-be-gone remembers your folders, subject, background and window size between launches.
+bg-be-gone remembers your folders, subject, background and window size between launches. Edge quality starts at Off on every launch.
 
 [↑ On this page](#on-this-page)

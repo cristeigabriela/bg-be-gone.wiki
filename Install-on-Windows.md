@@ -24,7 +24,7 @@ That one file suits any DirectX 12 GPU (NVIDIA, AMD or Intel), and falls back to
 
 Each release also has a `SHA256SUMS` file, if you like to check what you downloaded.
 
-The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU.
+The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU. [Edge quality](Edge-quality)'s Refined and Finest, with PyTorch, download theirs the first time you pick them: 99 MB and 369 MB.
 
 [↑ Top](#on-this-page)
 

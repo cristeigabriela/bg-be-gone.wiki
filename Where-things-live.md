@@ -7,6 +7,7 @@
 | What | Linux | Windows |
 | --- | --- | --- |
 | SAM models, and BiRefNet and ToonOut for PyTorch | `~/.cache/bg-be-gone/models/` | `%LOCALAPPDATA%\bg-be-gone\models\` |
+| ViTMatte, for [Edge quality](Edge-quality)'s Refined (99 MB) and Finest (369 MB) | `~/.cache/bg-be-gone/models/vitmatte/` | `%LOCALAPPDATA%\bg-be-gone\models\vitmatte\` |
 | rembg models (BiRefNet for ONNX Runtime, and the rest) | `~/.rembg/` (`~/.u2net/` with older rembg) | `%LOCALAPPDATA%\bg-be-gone\u2net\` |
 | Settings (`settings.json`, `seg.json`) | `~/.config/bg-be-gone/` | `%LOCALAPPDATA%\bg-be-gone\config\` |
 | The log | `~/.cache/bg-be-gone-worker.log` | `%LOCALAPPDATA%\bg-be-gone\bg-be-gone-worker.log` |
@@ -40,8 +41,7 @@ On Linux, `~/.cache` and `~/.config` follow `XDG_CACHE_HOME` and `XDG_CONFIG_HOM
 
 - **Errors stay on screen** until you dismiss them, each with an **Open log** button for the details. None of them slips by while you're off making tea.
 - **If the background process stops,** a banner says so, with where its log is, and offers **Restart**.
-- **Cancel, or Esc,** stops any run: a single image, an animation, a batch, a segmentation, or a first model download.
-
+- **Cancel, or Esc,** stops any run: a single image, an animation, a batch, a segmentation, a refine of the edges, or a first model download.
 When you report a bug, the log is the most useful thing to attach. Skim it first for anything private, such as file and folder names. A folder called `Taxes 2025` is nobody's business but yours.
 
 > [!NOTE]

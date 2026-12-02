@@ -23,7 +23,7 @@
 
 Each release also has a `SHA256SUMS` file, if you like to check what you downloaded (`sha256sum -c SHA256SUMS --ignore-missing`).
 
-The first background removal downloads its model (BiRefNet General, about 1 GB). The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU. After that, everything works offline, train tunnels included.
+The first background removal downloads its model (BiRefNet General, about 1 GB). The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU. [Edge quality](Edge-quality)'s Refined and Finest, with PyTorch, download theirs the first time you pick them: 99 MB and 369 MB. After that, everything works offline, train tunnels included.
 
 [↑ Top](#on-this-page)
 
