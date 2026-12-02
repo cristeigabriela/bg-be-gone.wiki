@@ -210,6 +210,23 @@ All of them over black, so the edge shows.
   <br><sub>The tip of Miorine's white hair at <b>Off</b>, <b>Refined</b> and <b>Finest</b>. Art by 河川敷 (<a href="https://x.com/tatamintatamin/status/1614149362699087873">@tatamintatamin</a>).</sub>
 </p>
 
+**On a painted drawing, Finest does the most.** At Off, a white halo of paper rings the hair, the cloak and the sword. Finest takes it away, down to the loose strands.
+
+<p align="center">
+  <img src="images/edge-quality-dain-red-hair.png" alt="A drawing of Suletta's red hair over black, Off beside Finest. At Off a white halo of paper rings the hair and its loose strands; at Finest the strands meet the black cleanly. Art by DAiN (@whoisdain), https://x.com/whoisdain/status/2096504248163000516" width="808">
+  <br><sub>Suletta's red hair at <b>Off</b> and <b>Finest</b>, from Single with Subject <i>Anime / illustration</i>. Art by DAiN (<a href="https://x.com/whoisdain/status/2096504248163000516">@whoisdain</a>).</sub>
+</p>
+
+<p align="center">
+  <img src="images/edge-quality-dain-white-hair.png" alt="A drawing of Miorine's white hair and horned headpiece over black, Off beside Finest. At Off a pale fringe runs along the hair's outline and the horns; at Finest the outline is clean. Art by DAiN (@whoisdain), https://x.com/whoisdain/status/2096504248163000516" width="728">
+  <br><sub>Miorine's white hair at <b>Off</b> and <b>Finest</b>. Art by DAiN (<a href="https://x.com/whoisdain/status/2096504248163000516">@whoisdain</a>).</sub>
+</p>
+
+<p align="center">
+  <img src="images/edge-quality-dain-cloak.png" alt="The edge of Miorine's dark cloak over black, Off beside Finest. At Off a bright white line runs along the cloak's outline; at Finest the sketchy dark edge shows as drawn. Art by DAiN (@whoisdain), https://x.com/whoisdain/status/2096504248163000516" width="808">
+  <br><sub>The edge of Miorine's cloak at <b>Off</b> and <b>Finest</b>. Art by DAiN (<a href="https://x.com/whoisdain/status/2096504248163000516">@whoisdain</a>).</sub>
+</p>
+
 [↑ On this page](#on-this-page)
 
 ---
