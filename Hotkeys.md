@@ -81,6 +81,7 @@ Segment does the most, so it has the most keys. The badge beside the pointer alw
 | **Shift+scroll**, **Up**, **Down** | Walk through the objects stacked under the pointer: a face, the head it's on, the person it belongs to. |
 | **N** | The next click or box is a fresh find, even on top of objects bg-be-gone already knows. |
 | **E** | [Edit shape](#edit-shape) of the object under the pointer. |
+| **R** | Refine edge of the object under the pointer. |
 | **Delete** | Delete the object under the pointer. |
 | **Ctrl+Z**, **Ctrl+Shift+Z** or **Ctrl+Y** | Undo, redo. The buttons' tooltips name the step. |
 | **Ctrl+Shift+A** | Keep none. |
@@ -91,7 +92,7 @@ In the **Objects panel** on the right:
 | Keys | Does |
 | --- | --- |
 | **E** or **Enter** on a row | Edit shape of that object. |
-| **Right-click** a row, or **Menu** or **Shift+F10** on it | That row's actions: Keep or Un-keep, Edit shape, Rename…, Delete and more. |
+| **Right-click** a row, or **Menu** or **Shift+F10** on it | That row's actions: Keep or Un-keep, Edit shape, Refine edge, Split…, Rename…, Delete and more. |
 
 <p align="center">
   <img src="images/hotkeys-segment-ctrl.png" alt="Segment with Ctrl held over a flower inside the kept character: the badge reads Cut Object 11 from Object 1, the flower is hatched, and its row is highlighted in the Objects panel. Art by froggercube (Bluesky)." width="900">
@@ -145,6 +146,18 @@ A click on empty ground, or a box, starts a **draft**: its outline shows before 
   <br><sub>Edit shape with <b>2</b> (Paint in). <b>[</b> and <b>]</b> resize the ring; the number between the − and ＋ buttons is its size.</sub>
 </p>
 
+### Split
+
+| Keys | Does |
+| --- | --- |
+| **Click** | Cut out the shape under the pointer as a part. A click on a suggested (hollow) mark keeps it; a click on a solid mark removes it. |
+| **Right-click** a mark | The model's other shapes for that click. |
+| **Drag** from inside a part | Give the pixels you cover to that part. |
+| **Drag** from outside, across the object | Cut it along the line. |
+| **Ctrl+Z** | Take back the last click or drag. |
+| **Enter** | Split. |
+| **Esc** | Leave Split; nothing changes. |
+
 ### Getting around
 
 | Keys | Does |
@@ -167,11 +180,12 @@ Esc on Segment backs out of one thing per press, nearest first:
 1. a pending **N**,
 2. a new object's draft,
 3. Combine,
-4. a question the page asked,
-5. Edit shape,
-6. a running **Find all objects**,
-7. finds still running,
-8. edges being refined, or Soft's edges finishing: they stop, and the level stays.
+4. Split,
+5. a question the page asked,
+6. Edit shape,
+7. a running **Find all objects**,
+8. finds still running,
+9. edges being refined, or Soft's edges finishing: they stop, and the level stays.
 
 So a stray Esc never throws away more than the thing you were looking at.
 

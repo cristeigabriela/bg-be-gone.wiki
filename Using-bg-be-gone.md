@@ -151,8 +151,10 @@ What a click does depends on where it lands. The badge by the pointer says which
 - **Objects inside objects:** a face sits inside a person, an eye inside the face. **Shift+scroll**, or **Up** and **Down**, walks through everything under the pointer, and the badge shows where you are (◆◇◇ *1 of 3*).
 - **Whole photo**, the panel's first row, keeps everything at once. Then Ctrl-click to cut out what shouldn't be there: handy when it's easier to say what goes than what stays.
 - **The Objects panel** has one row per object, with an eye to keep or un-keep it. Objects found inside another sit under it, and the arrow beside a row folds them away. The ⋮ at the panel's top has **Keep all wholes**, **Keep none** (Ctrl+Shift+A) and **Combine…**.
-- **A row's own actions** (**Edit shape**, **Rename…**, **Delete** and more) are on a right-click, or the Menu key or Shift+F10 when the row has the focus.
+- **A row's own actions** (**Edit shape**, **Refine edge**, **Split…**, **Rename…**, **Delete** and more) are on a right-click, or the Menu key or Shift+F10 when the row has the focus.
+- **Rename…** edits the name in place. Every place the name shows follows as you type; Enter keeps it, and Esc puts the old one back.
 - **Combine** makes several kept objects one: choose *Combine…*, check them in the panel or click them, then click **Combine**.
+- **Split…** does the opposite, for one object that caught several things (see [Splitting an object](#splitting-an-object)).
 - **Undo and redo** (Ctrl+Z, Ctrl+Shift+Z) cover all of it, and their tooltips name the step they'll take back.
 
 ### Fixing an object's shape
@@ -163,6 +165,18 @@ Sometimes the model gets close, but not quite. **Edit shape** fixes it by hand. 
 - **Paint in** (2) and **Paint out** (3) are a brush. It follows the picture's edges, so paint stops at an outline instead of spilling past it, and you see where it lands while you drag. Keep the brush's center on what you're painting. Hold **Shift** to paint the whole disc instead.
 - **[** and **]** make the brush smaller and bigger.
 - **Apply** (Enter) keeps the new shape; **Discard** (Esc) leaves the object as it was.
+
+### Splitting an object
+
+When one object caught several things, like three raccoons stacked on top of each other, **Split…** in its right-click menu makes one object of each.
+
+- **The mode opens with the parts that don't touch already apart,** each with its outline and a number.
+- **Click each thing that touches another.** The model cuts it out, and the parts update. If it took the wrong shape, **Other shape** on the bar, or a right-click on the mark, offers its other answers.
+- **Drag from inside a part** to give it the pixels you cover, like an ear that went to its neighbor.
+- **Drag from outside, across the object,** to cut it along your line. That's the way when the model can't tell two things apart.
+- **Enter** (or **Split**) makes the parts objects, as one step Ctrl+Z takes back. **Esc** leaves everything as it was.
+
+> The pieces keep everything the object had: its edge, its brush strokes, its refined edge, and what it cuts. Result doesn't change by a pixel when you split.
 
 ### The sidebar
 
@@ -191,6 +205,7 @@ Inside **Advanced**:
 
 - **The button beside it changes with the state:** **Compare** once edges are refined, **Stop** while they refine, **Refine again** after an edit.
 - **An edit never starts a refine by itself.** Result shows the edit at once, with the model's own edges, and the footer says "out of date" until you press **Refine again**.
+- **Refine edge** (**R**, or an object's right-click menu) refines just that object. Its refined edge becomes its own: Source shows it, a click on its fringe picks it, and brush strokes paint on top of it. Refine edge again takes your strokes in.
 
 ### Saving, and leaving
 
