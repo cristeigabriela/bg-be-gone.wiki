@@ -26,9 +26,8 @@ On Linux, `~/.cache` and `~/.config` follow `XDG_CACHE_HOME` and `XDG_CONFIG_HOM
 | Install | Where |
 | --- | --- |
 | Windows Setup | `%LOCALAPPDATA%\Programs\bg-be-gone\` by default, when installed for you only |
-| Windows portable zip | wherever you unzipped it |
 | Windows, from source | `%LOCALAPPDATA%\bg-be-gone\` (`-Prefix` picks another folder) |
-| Linux AppImage | the AppImage file itself |
+| Linux AppImage | the AppImage file itself (`~/Applications/bg-be-gone.AppImage` from `get.sh`), plus what its setup adds in `~/.local/share/bg-be-gone/runtimes` |
 | Linux, from source | the clone, plus the worker's environment in `~/.local/share/bg-be-gone/` |
 
 </details>

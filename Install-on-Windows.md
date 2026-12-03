@@ -1,11 +1,10 @@
-**Download the `directml` Setup, run it, and you're done.** The rest of this page is for the curious, the particular, and anyone building from source.
+**Download Setup, run it, and you're done.** The rest of this page is for the curious, the particular, and anyone building from source.
 
 ### On this page
 
 - [The 30-second install](#the-30-second-install)
-- [Which download](#which-download): the four variants
+- [Which download](#which-download): Setup, or the CUDA build for older NVIDIA cards
 - [What Setup does](#what-setup-does)
-- [The portable zip](#the-portable-zip)
 - [From source](#from-source): `install.ps1` and its options
 - [Uninstalling](#uninstalling)
 
@@ -13,7 +12,7 @@
 
 ## The 30-second install
 
-1. **Download** `bg-be-gone-<ver>-directml-win64-setup.exe` from the [latest release](https://github.com/cristeigabriela/bg-be-gone/releases/latest). `<ver>` is the version number, such as `1.1.0`.
+1. **Download** `bg-be-gone-<ver>-win64-setup.exe` from the [latest release](https://github.com/cristeigabriela/bg-be-gone/releases/latest). `<ver>` is the version number, such as `1.4.0`.
 2. **Run it.** No admin rights needed: when it asks, *Install for me only* is the default.
 3. **Start bg-be-gone** from the Start Menu.
 
@@ -32,16 +31,29 @@ The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU. 
 
 ## Which download
 
-Every variant comes twice: an installer (`…-win64-setup.exe`) and a [portable zip](#the-portable-zip) (`…-win64.zip`).
+Two installers, one for nearly everyone:
 
-| Variant | Use it for |
+| Download | Use it for |
 | --- | --- |
-| `directml` | **The usual choice.** Any DirectX 12 GPU: NVIDIA, AMD or Intel. The only one that can add PyTorch. |
-| `cpu` | Any machine, no GPU needed. |
-| `cuda` | NVIDIA cards before the RTX 50 series. On an RTX 50, use `directml`. |
-| `seg` | Segmentation only, without background removal. Much smaller, and runs on the CPU. |
+| `bg-be-gone-<ver>-win64-setup.exe` | **The usual choice.** Any PC: DirectX 12 GPUs (NVIDIA, AMD or Intel) through DirectML, PyTorch on the cards it supports, and the CPU otherwise. |
+| `bg-be-gone-<ver>-cuda-win64-setup.exe` | NVIDIA's GTX 900 and GTX 10 cards. PyTorch doesn't run on them, so this one runs the models on CUDA instead. Needs a driver with CUDA 12. |
 
-Not sure? `directml`. When in doubt, the boring answer is the right one.
+Not sure? The first one. When in doubt, the boring answer is the right one.
+
+> [!NOTE]
+> The CUDA build's runtime has code for the GTX 900 and GTX 10 chips, checked in its files. No one has run it on those cards yet. If it fails on yours, the first installer still works there, on DirectML.
+
+<details>
+<summary><b>Where did the other downloads go?</b></summary>
+
+Up to 1.3.0, each release had four variants, each as an installer and a zip. 1.4.0 keeps two installers:
+
+- **`cpu`** is in the usual installer: it falls back to the CPU on its own.
+- **`seg`** (Segment only) is too: Segment runs on the CPU in it.
+- **The `directml` installer** is the usual one, now without `directml` in its name.
+- **The portable zips** are gone. [From source](#from-source) with `-Prefix` gives you an install in a folder of your choice.
+
+</details>
 
 [↑ Top](#on-this-page)
 
@@ -53,7 +65,7 @@ Not sure? `directml`. When in doubt, the boring answer is the right one.
 
 - **Start Menu and *Open with*:** the entry is called **bg-be-gone**. It also shows up under *Open with* for every image type it reads (PNG, JPEG, WebP, GIF, AVIF, HEIC/HEIF, BMP and TIFF), without taking over your default viewer. A desktop shortcut is offered, unticked.
 - **The model, during setup:** it offers to download BiRefNet General (about 1 GB), the default background-removal model. Untick it, and the app downloads it the first time you remove a background.
-- **PyTorch for your GPU** (`directml` only): Setup checks your GPU before it shows its options. If bg-be-gone has a PyTorch build for it, the option is there, ticked, with its download size. Saying yes is usually worth it. Details below.
+- **PyTorch for your GPU** (not in the CUDA build): Setup checks your GPU before it shows its options. If bg-be-gone has a PyTorch build for it, the option is there, ticked, with its download size. Saying yes is usually worth it. Details below.
 - **Upgrades are safe:** the new version unpacks beside the old one and takes over only once it passes a start-up check. If it doesn't start, the old one stays, none the wiser.
 - **Uninstalling removes only what Setup installed.** It stops if bg-be-gone is still running. Your models and settings stay.
 
@@ -74,18 +86,6 @@ PyTorch runs BiRefNet and Segment's SAM models faster, and in less VRAM, than Di
 - **No PyTorch option on your NVIDIA card?** The driver may be older than 580. Update it, then run Setup again.
 
 </details>
-
-[↑ Top](#on-this-page)
-
----
-
-## The portable zip
-
-**Unzip it anywhere and run it.** Nothing is installed, so there's no Start Menu entry, *Open with* or uninstaller. When you're done with it, deleting the folder is the whole ceremony.
-
-- **To start it,** run `BgBeGone.cmd`. It keeps a console open with the app's output, handy when something misbehaves.
-- **For a windowless start,** point a shortcut at `bin\pythonw.exe -m bg_be_gone_launch`.
-- **To add PyTorch** to the `directml` zip, run `tools\Enable-PyTorch.ps1`. Close bg-be-gone first. Add `-WhatIf` to see which GPU it found and what it would download, without changing anything.
 
 [↑ Top](#on-this-page)
 
@@ -116,7 +116,7 @@ If PowerShell says "running scripts is disabled on this system", run `powershell
 
 | Option | Does |
 | --- | --- |
-| `-Variant directml\|cpu\|cuda\|seg` | As in [Which download](#which-download). `directml` is the default, and the only one PyTorch goes on. `rocm`, an older name, means `directml`. |
+| `-Variant directml\|cpu\|cuda\|seg` | The worker's ONNX Runtime: `directml` (the default, as in the usual installer, and the only one PyTorch goes on), `cuda` (as in the CUDA installer), `cpu`, or `seg` (Segment only, on the CPU). `rocm`, an older name, means `directml`. |
 | `-SegmentOnly` | The same as `-Variant seg`. |
 | `-NoPyTorch` | Leave PyTorch out; BiRefNet and Segment run on DirectML. |
 | `-GfxArch gfx1031` | Name the AMD GPU's chip (its "gfx target") instead of detecting it. |
@@ -137,8 +137,6 @@ If PowerShell says "running scripts is disabled on this system", run `powershell
 ## Uninstalling
 
 **Installed with Setup?** Use *Settings → Apps → Installed apps*, or **Uninstall bg-be-gone** in the Start Menu. Close bg-be-gone first: the uninstaller stops if it's still running. Your models and settings stay, in case you come back; see [Where things live](Where-things-live) to remove those by hand.
-
-**The portable zip?** Delete its folder.
 
 **Installed from source?** Run `.\uninstall.ps1` in the clone.
 

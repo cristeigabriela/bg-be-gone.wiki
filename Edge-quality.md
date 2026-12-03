@@ -31,7 +31,7 @@
 
 > The times were measured on an AMD RX 6750 XT. Each level's line in the Edges menu says where it runs here, and its own time once it has run.
 
-- **Refined and Finest need PyTorch.** Without it, they show in the menu, grayed, with the reason. [GPU support](GPU-support#what-runs-on-what) says which installs have PyTorch; the AppImages don't.
+- **Refined and Finest need PyTorch.** Without it, they show in the menu, grayed, with the reason. [GPU support](GPU-support#what-runs-on-what) says which installs have PyTorch, and how to add it.
 - **They run on the GPU when PyTorch has one.** On the CPU, a refine takes a minute or more per photo.
 - **The first refine on a GPU also prepares the GPU.** That adds 10 to 14 s, and the footer says "preparing the GPU, first time only".
 - **The weights download the first time you pick the level.** A toast says how much, and they run from disk after that. [Where things live](Where-things-live) says where they're kept.

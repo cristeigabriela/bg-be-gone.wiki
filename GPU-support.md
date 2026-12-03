@@ -21,15 +21,13 @@ Two words used throughout:
 
 | You installed | Runs on | Falls back to |
 | --- | --- | --- |
-| Windows, `directml` | DirectML. With PyTorch added: PyTorch for BiRefNet and SAM. | DirectML, then the CPU |
-| Windows, `cuda` | CUDA | the CPU |
-| Windows, `cpu` or `seg` | the CPU | — |
-| Linux AppImage, `cuda` | CUDA | the CPU |
-| Linux AppImage, `rocm` or `rocm-gfx1031` | ROCm, if it has code for your chip | the CPU |
-| Linux AppImage, `cpu` or `seg` | the CPU | — |
+| Windows, the usual installer | DirectML. With PyTorch added: PyTorch for BiRefNet and SAM. | DirectML, then the CPU |
+| Windows, the CUDA installer | CUDA, on NVIDIA's GTX 900 and newer | the CPU |
+| Linux AppImage, as it comes | the CPU | — |
+| Linux AppImage, after its setup | what setup added for your card: PyTorch, ONNX Runtime's CUDA or ROCm build, or both | ONNX Runtime, then the CPU |
 | Linux, from source | the first provider that works: CUDA, then ROCm. With PyTorch added: PyTorch for BiRefNet and SAM. | ONNX Runtime, then the CPU |
 
-**Who gets PyTorch:** the Windows `directml` installs and Linux source installs, on these cards. The AppImages don't carry it.
+**Who gets PyTorch:** the usual Windows installer, the Linux AppImage's setup, and Linux source installs, on these cards.
 
 | GPU | PyTorch build | Windows download | Linux download |
 | --- | --- | --- | --- |
@@ -37,6 +35,16 @@ Two words used throughout:
 | NVIDIA RTX 20 or newer (GTX 16 too), driver 580 or later | PyTorch's CUDA build | about 2 GB | about 2.8 GB |
 
 Intel GPUs and AMD's integrated graphics don't get PyTorch: they stay on DirectML (Windows) or ONNX Runtime (Linux).
+
+**Older NVIDIA cards** (GTX 900 and GTX 10) don't get PyTorch either: its CUDA build starts at the GTX 16 and RTX 20 series.
+
+| GPU | Windows | Linux |
+| --- | --- | --- |
+| GTX 10 | the CUDA installer, or DirectML in the usual one | the AppImage's setup adds ONNX Runtime's CUDA build (driver 525 or later) |
+| GTX 900 | the CUDA installer, or DirectML in the usual one | the CPU: ONNX Runtime's CUDA build for Linux starts at the GTX 10 |
+
+> [!NOTE]
+> The CUDA builds have code for these chips, checked in their files. No one has run them on those cards yet.
 
 [↑ Top](#on-this-page)
 

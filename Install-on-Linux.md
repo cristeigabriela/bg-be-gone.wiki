@@ -1,9 +1,14 @@
-**Grab the AppImage for your GPU, `chmod +x` it, and run it.** Not sure which one? The `cpu` one always works: slower, but never wrong.
+**Paste one line in a terminal, and you're done.** It downloads the AppImage, checks it, and sets it up for your GPU.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/cristeigabriela/bg-be-gone/main/get.sh | sh
+```
 
 ### On this page
 
-- [The quick install](#the-quick-install)
-- [Which AppImage](#which-appimage), and which AMD one to pick
+- [The quick install](#the-quick-install): what that line does
+- [The AppImage by hand](#the-appimage-by-hand)
+- [What setup adds for your GPU](#what-setup-adds-for-your-gpu)
 - [From source](#from-source): `install.sh`, per distro
 - [Uninstalling](#uninstalling)
 
@@ -11,47 +16,52 @@
 
 ## The quick install
 
-1. **Download** the AppImage for your GPU from the [latest release](https://github.com/cristeigabriela/bg-be-gone/releases/latest). The [table below](#which-appimage) says which.
-2. **Make it runnable and start it:**
+`get.sh` runs five steps, and says each one as it goes:
 
-   ```sh
-   chmod +x bg-be-gone-<ver>-cpu-x86_64.AppImage
-   ./bg-be-gone-<ver>-cpu-x86_64.AppImage
-   ```
+1. **Finds** the latest release on GitHub.
+2. **Downloads** its AppImage, with the size, speed and time left.
+3. **Checks** it against the release's `SHA256SUMS`. A mismatch stops here, with nothing installed.
+4. **Installs** it as `~/Applications/bg-be-gone.AppImage`.
+5. **Sets it up** with `bg-be-gone.AppImage --setup`. Setup says what it found, and shows a menu of choices, each with its size. Enter takes the ticked ones.
 
-   `<ver>` is the version number, such as `1.1.0`, and `cpu` is whichever variant you picked.
+Setup adds:
 
-Each release also has a `SHA256SUMS` file, if you like to check what you downloaded (`sha256sum -c SHA256SUMS --ignore-missing`).
+- **A menu entry,** and a `bg-be-gone` command in `~/.local/bin`.
+- **GPU support for your card,** if there is any: see [below](#what-setup-adds-for-your-gpu).
+- **The first background model** (BiRefNet General, about 1 GB), so the first cutout works offline.
 
-The first background removal downloads its model (BiRefNet General, about 1 GB). The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU. [Edge quality](Edge-quality)'s Refined and Finest, with PyTorch, download theirs the first time you pick them: 99 MB and 369 MB. After that, everything works offline, train tunnels included.
+A few more things worth knowing:
+
+- **To update,** run the same line again. It replaces the AppImage in place, and setup updates what it added.
+- **Something failed?** It says what, and the command to retry.
+- **Choices without the menu:** arguments after `sh -s --` go to setup. For example, `curl -fsSL … | sh -s -- --no-model` skips the model. `--help` lists them all.
+
+> [!NOTE]
+> With no terminal to ask in (say, from a script), setup takes the ticked choices without asking.
+
+The first segmentation downloads a SAM model, 110 to 770 MB, sized to your GPU. [Edge quality](Edge-quality)'s Refined and Finest, with PyTorch, download theirs the first time you pick them: 99 MB and 369 MB. After that, everything works offline, train tunnels included.
 
 [↑ Top](#on-this-page)
 
 ---
 
-## Which AppImage
+## The AppImage by hand
 
-| You have | Get | Notes |
-| --- | --- | --- |
-| No GPU, or not sure | `…-cpu-x86_64.AppImage` | Works everywhere. |
-| NVIDIA GPU | `…-cuda-x86_64.AppImage` | Needs a recent driver. Falls back to the CPU. |
-| AMD RX 6800/6900, RX 7000, Instinct | `…-rocm-x86_64.AppImage` | Falls back to the CPU on other cards. |
-| AMD RX 6700 XT / 6750 XT | `…-rocm-gfx1031-x86_64.AppImage` | Built for this one chip (gfx1031). |
-| Only segmentation | `…-seg-x86_64.AppImage` | No background removal. Much smaller, and runs on the CPU. |
+**One AppImage for every Linux PC.** Download `bg-be-gone-<ver>-x86_64.AppImage` from the [latest release](https://github.com/cristeigabriela/bg-be-gone/releases/latest). `<ver>` is the version number, such as `1.4.0`.
 
-> [!TIP]
-> The AppImages run on ONNX Runtime only, without PyTorch. For PyTorch's extra speed on a recent AMD or NVIDIA card, [install from source](#from-source).
+```sh
+chmod +x bg-be-gone-<ver>-x86_64.AppImage
+./bg-be-gone-<ver>-x86_64.AppImage --setup
+```
+
+- **`--setup` is the same setup** `get.sh` runs. Without it, the app opens, and its first start offers the same choices in a window.
+- **To check the download:** `sha256sum -c SHA256SUMS --ignore-missing`, with the release's `SHA256SUMS` beside it.
+- **If it says FUSE is missing,** install your distribution's FUSE 2 package (`fuse2` on Arch, `libfuse2` on Debian and Ubuntu).
 
 <details>
-<summary><b>Why two AMD AppImages?</b></summary>
+<summary><b>Where did the other AppImages go?</b></summary>
 
-ONNX Runtime's ROCm provider (the part that talks to AMD GPUs) ships precompiled code for a fixed list of chips. bg-be-gone uses the GPU only when it finds code for *your* chip; otherwise it runs on the CPU.
-
-- **`rocm`** covers the chips AMD builds for: RX 6800/6900, RX 7000 and Instinct.
-- **`rocm-gfx1031`** covers the RX 6700 XT / 6750 XT, which AMD ships no code for. It bundles a provider built for that chip.
-- **On the wrong card,** either one still works, just on the CPU. Then the `cpu` AppImage is the same experience in a smaller download, and your bandwidth will thank you.
-
-bg-be-gone never makes your card pretend to be another one. [GPU support](GPU-support#amd-why-your-gpu-is-never-impersonated) tells that story, and how to get another AMD card accelerated.
+Up to 1.3.0, each release had an AppImage per GPU: `cpu`, `cuda`, `rocm`, `rocm-gfx1031` and `seg`. 1.4.0 has one. It runs on the CPU as it comes, and setup adds the GPU runtime your card needs. That includes PyTorch, which no AppImage had before.
 
 </details>
 
@@ -59,9 +69,30 @@ bg-be-gone never makes your card pretend to be another one. [GPU support](GPU-su
 
 ---
 
+## What setup adds for your GPU
+
+Setup checks your GPU before it shows its menu, and ticks what suits it. What it adds lives outside the AppImage, in `~/.local/share/bg-be-gone/runtimes`, so an updated AppImage keeps it.
+
+| Your GPU | Ticked | Download |
+| --- | --- | --- |
+| AMD Radeon RX 5000 to 9000 | PyTorch, AMD's ROCm build for your chip | 1.5 to 2 GB |
+| NVIDIA RTX 20 or newer (GTX 16 too), driver 580 or later | PyTorch's CUDA build | about 2.8 GB |
+| NVIDIA GTX 10, driver 525 or later | ONNX Runtime's CUDA build | about 1.8 GB |
+| NVIDIA GTX 900, Intel, AMD integrated graphics, no GPU | Nothing: the CPU runs everything | none |
+
+- **ONNX Runtime's GPU build is offered too,** unticked, where PyTorch covers the card. On AMD it needs your distro's ROCm 7, and a chip AMD's build has code for. If either is missing, setup says which.
+- **Each one is tested before it's used.** Setup runs a small model on the GPU first. If that fails, what was there before stays, and the CPU carries on.
+- **The GTX 900 series stays on the CPU on Linux:** ONNX Runtime's CUDA build for Linux starts at the GTX 10 series. On Windows, the CUDA installer covers both.
+
+[GPU support](GPU-support) has the full picture.
+
+[↑ Top](#on-this-page)
+
+---
+
 ## From source
 
-**For the latest code, PyTorch, or an AMD card the AppImages don't cover.**
+**For the latest code, or a setup you control.**
 
 You need GTK 4, libadwaita and PyGObject from your distro, plus [uv](https://docs.astral.sh/uv/) *or* Python 3.11 or 3.12.
 
@@ -111,7 +142,14 @@ cd bg-be-gone
 
 ## Uninstalling
 
-**An AppImage?** Delete the file. That's the whole goodbye.
+**The AppImage?** Delete it, and what setup added beside it:
+
+```sh
+rm ~/Applications/bg-be-gone.AppImage ~/.local/bin/bg-be-gone
+rm ~/.local/share/applications/io.github.cristeigabriela.BgBeGone.desktop
+rm ~/.local/share/icons/hicolor/512x512/apps/io.github.cristeigabriela.BgBeGone.png
+rm -r ~/.local/share/bg-be-gone/runtimes
+```
 
 **Installed from source?** Run `./uninstall.sh` in the clone. It removes the app menu entry, the icon and the `bg-be-gone` command.
 

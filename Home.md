@@ -10,8 +10,8 @@
 
 | Page | What's in it |
 | --- | --- |
-| [Install on Windows](Install-on-Windows) | Setup in 30 seconds, the other downloads, building from source, and uninstalling. |
-| [Install on Linux](Install-on-Linux) | Which AppImage to grab, building from source on your distro, and uninstalling. |
+| [Install on Windows](Install-on-Windows) | Setup in 30 seconds, the CUDA build for older NVIDIA cards, building from source, and uninstalling. |
+| [Install on Linux](Install-on-Linux) | The one-line install, what setup adds for your GPU, building from source on your distro, and uninstalling. |
 | [Using bg-be-gone](Using-bg-be-gone) | The three pages: Single, Batch and Segment, and saving what you made. |
 | [Hotkeys](Hotkeys) | Every shortcut, shown in the moment it matters. |
 | [Edge quality](Edge-quality) | Off, Soft, Refined and Finest: finer hair and fur, what each costs, and Compare. |
