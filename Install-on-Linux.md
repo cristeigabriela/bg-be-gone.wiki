@@ -32,7 +32,7 @@ Setup adds:
 
 A few more things worth knowing:
 
-- **To update,** run the same line again. It replaces the AppImage in place, and setup updates what it added.
+- **Updates come from bg-be-gone itself.** It says when a new version is out, and the AppImage replaces itself. Running the same line again works too.
 - **Something failed?** It says what, and the command to retry.
 - **Choices without the menu:** arguments after `sh -s --` go to setup. For example, `curl -fsSL … | sh -s -- --no-model` skips the model. `--help` lists them all.
 

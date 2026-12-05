@@ -66,7 +66,8 @@ Up to 1.3.0, each release had four variants, each as an installer and a zip. 1.4
 - **Start Menu and *Open with*:** the entry is called **bg-be-gone**. It also shows up under *Open with* for every image type it reads (PNG, JPEG, WebP, GIF, AVIF, HEIC/HEIF, BMP and TIFF), without taking over your default viewer. A desktop shortcut is offered, unticked.
 - **The model, during setup:** it offers to download BiRefNet General (about 1 GB), the default background-removal model. Untick it, and the app downloads it the first time you remove a background.
 - **PyTorch for your GPU** (not in the CUDA build): Setup checks your GPU before it shows its options. If bg-be-gone has a PyTorch build for it, the option is there, ticked, with its download size. Saying yes is usually worth it. Details below.
-- **Upgrades are safe:** the new version unpacks beside the old one and takes over only once it passes a start-up check. If it doesn't start, the old one stays, none the wiser.
+- **Updates come from bg-be-gone itself.** It says when a new version is out, and **Update Now** installs it when you close bg-be-gone, or at once with **Restart to Update**.
+- **Updates are safe, and quick:** the new version reuses every part that didn't change, and takes over only once it passes a start-up check. If it doesn't start, the old one stays, none the wiser.
 - **Uninstalling removes only what Setup installed.** It stops if bg-be-gone is still running. Your models and settings stay.
 
 <details>
@@ -82,7 +83,7 @@ PyTorch runs BiRefNet and Segment's SAM models faster, and in less VRAM, than Di
 
 - **DirectML stays underneath.** If PyTorch can't run a model, DirectML takes over. If the PyTorch download or its check fails, the DirectML install still works.
 - **It downloads in a console window,** so you can watch the progress, if that's your kind of thing. The window waits for Enter at the end.
-- **Upgrades put PyTorch back in.** Every version installs a fresh worker, so the option comes ticked again on each upgrade. Untick it to stay on DirectML.
+- **Updates keep PyTorch** when its version didn't change. When it did, the update downloads the new one.
 - **No PyTorch option on your NVIDIA card?** The driver may be older than 580. Update it, then run Setup again.
 
 </details>
