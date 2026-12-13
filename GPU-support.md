@@ -86,7 +86,8 @@ The choice lives in **Model → Advanced → Engine**, in the sidebar. Segment's
 **You still get your image, just a little later.** If a run fails on the GPU, typically for lack of VRAM, that image is redone on the CPU instead of failing. The GPU is used again for the next one, once memory frees up.
 
 - **The footer names the device a run actually used,** so you'll know when the CPU stepped in.
-- **Leaving a page releases its model.** So background removal and segmentation never fight over VRAM.
+- **Leaving a page releases its model.**
+- **If ONNX Runtime needs more room after PyTorch falls back,** Segment can free the part of its model that reads new images. You can keep clicking on the current image. The next image may take longer to open.
 - **A refine of the edges asks first.** [Edge quality](Edge-quality)'s Refined and Finest try the GPU once more when it runs out of memory. If that fails too, or the GPU faults, a toast offers **Run on the CPU**, with about how long it takes. Nothing runs on the CPU until you say so.
 
 [↑ Top](#on-this-page)
